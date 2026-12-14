@@ -7,7 +7,7 @@
 > Source: [Browsers](src/resources/browsers.ts)
 
 <details>
-<summary><code>createBrowserSessionBrowsersPost(request: Browsers.CreateBrowserSessionBrowsersPostRequest, options?: RequestOptions): ApiPromise&lt;BrowsersResponseCreateBrowserSessionBrowsersPost, Browsers.CreateBrowserSessionBrowsersPostError&gt;</code></summary>
+<summary><code>createBrowserSessionBrowsersPost(request: Browsers.CreateBrowserSessionBrowsersPostRequest, options?: RequestOptions): ApiPromise&lt;BrowserSessionItemView, Browsers.CreateBrowserSessionBrowsersPostError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -41,7 +41,7 @@ For example, if you stop a session after 30 minutes, you'll be refunded half the
 ```ts
 try {
   const response = await client.browsers.createBrowserSessionBrowsersPost({ body: {} });
-  // TODO: Handle 'response' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+  // TODO: Handle 'response' of type BrowserSessionItemView
 } catch (err) {
   // TODO: Handle 'err' of type Browsers.CreateBrowserSessionBrowsersPostError, discriminated with 'err.payload.kind'
 }
@@ -59,7 +59,7 @@ try {
 const result = await client.browsers.createBrowserSessionBrowsersPost({ body: {} }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+  // TODO: Use 'result.value' of type BrowserSessionItemView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -87,12 +87,12 @@ if (result.ok) {
 
 **Direct**: `await client.browsers.createBrowserSessionBrowsersPost(request)`
 
-- **OnSuccess**: <code>[BrowsersResponseCreateBrowserSessionBrowsersPost](src/models/browsers-response-create-browser-session-browsers-post.ts)</code>
+- **OnSuccess**: <code>[BrowserSessionItemView](src/models/browser-session-item-view.ts)</code>
 - **OnError**: throws <code>[Browsers.CreateBrowserSessionBrowsersPostError](src/resources/browsers.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.browsers.createBrowserSessionBrowsersPost(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowsersResponseCreateBrowserSessionBrowsersPost, Browsers.CreateBrowserSessionBrowsersPostError&gt;</code>, with `result.value` of type <code>[BrowsersResponseCreateBrowserSessionBrowsersPost](src/models/browsers-response-create-browser-session-browsers-post.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowserSessionItemView, Browsers.CreateBrowserSessionBrowsersPostError&gt;</code>, with `result.value` of type <code>[BrowserSessionItemView](src/models/browser-session-item-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -106,7 +106,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getBrowserSessionBrowsersSessionIdGet(request: Browsers.GetBrowserSessionBrowsersSessionIdGetRequest, options?: RequestOptions): ApiPromise&lt;BrowsersResponseWithId, Browsers.GetBrowserSessionBrowsersSessionIdGetError&gt;</code></summary>
+<summary><code>getBrowserSessionBrowsersSessionIdGet(request: Browsers.GetBrowserSessionBrowsersSessionIdGetRequest, options?: RequestOptions): ApiPromise&lt;BrowserSessionView, Browsers.GetBrowserSessionBrowsersSessionIdGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -131,7 +131,7 @@ try {
   const response = await client.browsers.getBrowserSessionBrowsersSessionIdGet({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type BrowsersResponseWithId
+  // TODO: Handle 'response' of type BrowserSessionView
 } catch (err) {
   // TODO: Handle 'err' of type Browsers.GetBrowserSessionBrowsersSessionIdGetError, discriminated with 'err.payload.kind'
 }
@@ -151,7 +151,7 @@ const result = await client.browsers
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BrowsersResponseWithId
+  // TODO: Use 'result.value' of type BrowserSessionView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -179,12 +179,12 @@ if (result.ok) {
 
 **Direct**: `await client.browsers.getBrowserSessionBrowsersSessionIdGet(request)`
 
-- **OnSuccess**: <code>[BrowsersResponseWithId](src/models/browsers-response-with-id.ts)</code>
+- **OnSuccess**: <code>[BrowserSessionView](src/models/browser-session-view.ts)</code>
 - **OnError**: throws <code>[Browsers.GetBrowserSessionBrowsersSessionIdGetError](src/resources/browsers.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.browsers.getBrowserSessionBrowsersSessionIdGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowsersResponseWithId, Browsers.GetBrowserSessionBrowsersSessionIdGetError&gt;</code>, with `result.value` of type <code>[BrowsersResponseWithId](src/models/browsers-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowserSessionView, Browsers.GetBrowserSessionBrowsersSessionIdGetError&gt;</code>, with `result.value` of type <code>[BrowserSessionView](src/models/browser-session-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -198,7 +198,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest, options?: RequestOptions): ApiPromise&lt;BrowsersDownloadsResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError&gt;</code></summary>
+<summary><code>listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest, options?: RequestOptions): ApiPromise&lt;BrowserDownloadListResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -227,7 +227,7 @@ try {
   const response = await client.browsers.listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type BrowsersDownloadsResponse
+  // TODO: Handle 'response' of type BrowserDownloadListResponse
 } catch (err) {
   // TODO: Handle 'err' of type Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError, discriminated with 'err.payload.kind'
 }
@@ -249,7 +249,7 @@ const result = await client.browsers
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BrowsersDownloadsResponse
+  // TODO: Use 'result.value' of type BrowserDownloadListResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -267,7 +267,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>sessionId</code> | <code>string</code> | - |
 | <code>limit?</code> | <code>number</code> | -<br>**Default**: 50 |
-| <code>cursor?</code> | <code>string</code> | - |
+| <code>cursor?</code> | <code>[Cursor](src/models/unions/cursor.ts)</code> | - |
 | <code>includeUrls?</code> | <code>boolean</code> | -<br>**Default**: false |
 
 </dd>
@@ -280,12 +280,12 @@ if (result.ok) {
 
 **Direct**: `await client.browsers.listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request)`
 
-- **OnSuccess**: <code>[BrowsersDownloadsResponse](src/models/browsers-downloads-response.ts)</code>
+- **OnSuccess**: <code>[BrowserDownloadListResponse](src/models/browser-download-list-response.ts)</code>
 - **OnError**: throws <code>[Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError](src/resources/browsers.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.browsers.listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowsersDownloadsResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError&gt;</code>, with `result.value` of type <code>[BrowsersDownloadsResponse](src/models/browsers-downloads-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowserDownloadListResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError&gt;</code>, with `result.value` of type <code>[BrowserDownloadListResponse](src/models/browser-download-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -299,7 +299,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listBrowserSessionsBrowsersGet(request?: Browsers.ListBrowserSessionsBrowsersGetRequest, options?: RequestOptions): ApiPromise&lt;BrowsersResponse, Browsers.ListBrowserSessionsBrowsersGetError&gt;</code></summary>
+<summary><code>listBrowserSessionsBrowsersGet(request?: Browsers.ListBrowserSessionsBrowsersGetRequest, options?: RequestOptions): ApiPromise&lt;BrowserSessionListResponse, Browsers.ListBrowserSessionsBrowsersGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -331,7 +331,7 @@ session. Mirrors the v3 sessions list fix (ENG-4904, PR #4621).
 ```ts
 try {
   const response = await client.browsers.listBrowserSessionsBrowsersGet();
-  // TODO: Handle 'response' of type BrowsersResponse
+  // TODO: Handle 'response' of type BrowserSessionListResponse
 } catch (err) {
   // TODO: Handle 'err' of type Browsers.ListBrowserSessionsBrowsersGetError, discriminated with 'err.payload.kind'
 }
@@ -349,7 +349,7 @@ try {
 const result = await client.browsers.listBrowserSessionsBrowsersGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BrowsersResponse
+  // TODO: Use 'result.value' of type BrowserSessionListResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -365,11 +365,11 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>metadata?</code> | <code>string[]</code> | Only browsers tagged with every one of these terms. `key` matches any value; `key=value` matches exactly. Repeat the param to require more than one (AND). |
+| <code>metadata?</code> | <code>[MetadataListBrowserSessionsBrowsersGet](src/models/unions/metadata-list-browser-sessions-browsers-get.ts)</code> | Only browsers tagged with every one of these terms. `key` matches any value; `key=value` matches exactly. Repeat the param to require more than one (AND). |
 | <code>pageSize?</code> | <code>number</code> | -<br>**Default**: 10 |
 | <code>pageNumber?</code> | <code>number</code> | -<br>**Default**: 1 |
-| <code>filterBy?</code> | <code>[BrowserSessionStatus](src/models/browser-session-status.ts)</code> | - |
-| <code>agentSessionId?</code> | <code>string</code> | - |
+| <code>filterBy?</code> | <code>[Filterby](src/models/unions/filterby.ts)</code> | - |
+| <code>agentSessionId?</code> | <code>[AgentsessionidListBrowserSessionsBrowsersGet](src/models/unions/agentsessionid-list-browser-sessions-browsers-get.ts)</code> | - |
 
 </dd>
 </dl>
@@ -381,12 +381,12 @@ if (result.ok) {
 
 **Direct**: `await client.browsers.listBrowserSessionsBrowsersGet(request)`
 
-- **OnSuccess**: <code>[BrowsersResponse](src/models/browsers-response.ts)</code>
+- **OnSuccess**: <code>[BrowserSessionListResponse](src/models/browser-session-list-response.ts)</code>
 - **OnError**: throws <code>[Browsers.ListBrowserSessionsBrowsersGetError](src/resources/browsers.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.browsers.listBrowserSessionsBrowsersGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowsersResponse, Browsers.ListBrowserSessionsBrowsersGetError&gt;</code>, with `result.value` of type <code>[BrowsersResponse](src/models/browsers-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowserSessionListResponse, Browsers.ListBrowserSessionsBrowsersGetError&gt;</code>, with `result.value` of type <code>[BrowserSessionListResponse](src/models/browser-session-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -400,7 +400,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateBrowserSessionBrowsersSessionIdPatch(request: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest, options?: RequestOptions): ApiPromise&lt;BrowsersResponseWithId, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError&gt;</code></summary>
+<summary><code>updateBrowserSessionBrowsersSessionIdPatch(request: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest, options?: RequestOptions): ApiPromise&lt;BrowserSessionView, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -430,7 +430,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     body: {},
   });
-  // TODO: Handle 'response' of type BrowsersResponseWithId
+  // TODO: Handle 'response' of type BrowserSessionView
 } catch (err) {
   // TODO: Handle 'err' of type Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError, discriminated with 'err.payload.kind'
 }
@@ -450,7 +450,7 @@ const result = await client.browsers
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type BrowsersResponseWithId
+  // TODO: Use 'result.value' of type BrowserSessionView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -479,12 +479,12 @@ if (result.ok) {
 
 **Direct**: `await client.browsers.updateBrowserSessionBrowsersSessionIdPatch(request)`
 
-- **OnSuccess**: <code>[BrowsersResponseWithId](src/models/browsers-response-with-id.ts)</code>
+- **OnSuccess**: <code>[BrowserSessionView](src/models/browser-session-view.ts)</code>
 - **OnError**: throws <code>[Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError](src/resources/browsers.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.browsers.updateBrowserSessionBrowsersSessionIdPatch(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowsersResponseWithId, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError&gt;</code>, with `result.value` of type <code>[BrowsersResponseWithId](src/models/browsers-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;BrowserSessionView, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError&gt;</code>, with `result.value` of type <code>[BrowserSessionView](src/models/browser-session-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -868,7 +868,7 @@ if (result.ok) {
 > Source: [Integrations](src/resources/integrations.ts)
 
 <details>
-<summary><code>authorizeIntegrationIntegrationsProviderAuthorizePost(request: Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostRequest, options?: RequestOptions): ApiPromise&lt;IntegrationsAuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError&gt;</code></summary>
+<summary><code>authorizeIntegrationIntegrationsProviderAuthorizePost(request: Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostRequest, options?: RequestOptions): ApiPromise&lt;AuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -897,7 +897,7 @@ try {
   const response = await client.integrations.authorizeIntegrationIntegrationsProviderAuthorizePost({
     provider: "some example string",
   });
-  // TODO: Handle 'response' of type IntegrationsAuthorizeResponse
+  // TODO: Handle 'response' of type AuthorizeResponse
 } catch (err) {
   // TODO: Handle 'err' of type Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError, discriminated with 'err.payload.kind'
 }
@@ -917,7 +917,7 @@ const result = await client.integrations
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type IntegrationsAuthorizeResponse
+  // TODO: Use 'result.value' of type AuthorizeResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -945,12 +945,12 @@ if (result.ok) {
 
 **Direct**: `await client.integrations.authorizeIntegrationIntegrationsProviderAuthorizePost(request)`
 
-- **OnSuccess**: <code>[IntegrationsAuthorizeResponse](src/models/integrations-authorize-response.ts)</code>
+- **OnSuccess**: <code>[AuthorizeResponse](src/models/authorize-response.ts)</code>
 - **OnError**: throws <code>[Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError](src/resources/integrations.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.integrations.authorizeIntegrationIntegrationsProviderAuthorizePost(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationsAuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError&gt;</code>, with `result.value` of type <code>[IntegrationsAuthorizeResponse](src/models/integrations-authorize-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;AuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError&gt;</code>, with `result.value` of type <code>[AuthorizeResponse](src/models/authorize-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -964,7 +964,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>disconnectIntegrationIntegrationsProviderDelete(request: Integrations.DisconnectIntegrationIntegrationsProviderDeleteRequest, options?: RequestOptions): ApiPromise&lt;IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError&gt;</code></summary>
+<summary><code>disconnectIntegrationIntegrationsProviderDelete(request: Integrations.DisconnectIntegrationIntegrationsProviderDeleteRequest, options?: RequestOptions): ApiPromise&lt;DisconnectResponse, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -992,7 +992,7 @@ try {
   const response = await client.integrations.disconnectIntegrationIntegrationsProviderDelete({
     provider: "some example string",
   });
-  // TODO: Handle 'response' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+  // TODO: Handle 'response' of type DisconnectResponse
 } catch (err) {
   // TODO: Handle 'err' of type Integrations.DisconnectIntegrationIntegrationsProviderDeleteError, discriminated with 'err.payload.kind'
 }
@@ -1012,7 +1012,7 @@ const result = await client.integrations
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+  // TODO: Use 'result.value' of type DisconnectResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1040,12 +1040,12 @@ if (result.ok) {
 
 **Direct**: `await client.integrations.disconnectIntegrationIntegrationsProviderDelete(request)`
 
-- **OnSuccess**: <code>[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete](src/models/integrations-response-disconnect-integration-integrations-provider-delete.ts)</code>
+- **OnSuccess**: <code>[DisconnectResponse](src/models/disconnect-response.ts)</code>
 - **OnError**: throws <code>[Integrations.DisconnectIntegrationIntegrationsProviderDeleteError](src/resources/integrations.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.integrations.disconnectIntegrationIntegrationsProviderDelete(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError&gt;</code>, with `result.value` of type <code>[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete](src/models/integrations-response-disconnect-integration-integrations-provider-delete.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;DisconnectResponse, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError&gt;</code>, with `result.value` of type <code>[DisconnectResponse](src/models/disconnect-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1059,7 +1059,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getConnectionStatusIntegrationsProviderStatusGet(request: Integrations.GetConnectionStatusIntegrationsProviderStatusGetRequest, options?: RequestOptions): ApiPromise&lt;IntegrationsStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError&gt;</code></summary>
+<summary><code>getConnectionStatusIntegrationsProviderStatusGet(request: Integrations.GetConnectionStatusIntegrationsProviderStatusGetRequest, options?: RequestOptions): ApiPromise&lt;ConnectionStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1086,7 +1086,7 @@ try {
   const response = await client.integrations.getConnectionStatusIntegrationsProviderStatusGet({
     provider: "some example string",
   });
-  // TODO: Handle 'response' of type IntegrationsStatusResponse
+  // TODO: Handle 'response' of type ConnectionStatusResponse
 } catch (err) {
   // TODO: Handle 'err' of type Integrations.GetConnectionStatusIntegrationsProviderStatusGetError, discriminated with 'err.payload.kind'
 }
@@ -1106,7 +1106,7 @@ const result = await client.integrations
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type IntegrationsStatusResponse
+  // TODO: Use 'result.value' of type ConnectionStatusResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1134,12 +1134,12 @@ if (result.ok) {
 
 **Direct**: `await client.integrations.getConnectionStatusIntegrationsProviderStatusGet(request)`
 
-- **OnSuccess**: <code>[IntegrationsStatusResponse](src/models/integrations-status-response.ts)</code>
+- **OnSuccess**: <code>[ConnectionStatusResponse](src/models/connection-status-response.ts)</code>
 - **OnError**: throws <code>[Integrations.GetConnectionStatusIntegrationsProviderStatusGetError](src/resources/integrations.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.integrations.getConnectionStatusIntegrationsProviderStatusGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationsStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError&gt;</code>, with `result.value` of type <code>[IntegrationsStatusResponse](src/models/integrations-status-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ConnectionStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError&gt;</code>, with `result.value` of type <code>[ConnectionStatusResponse](src/models/connection-status-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1153,7 +1153,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listCategoriesIntegrationsCategoriesGet(options?: RequestOptions): ApiPromise&lt;IntegrationsCategoriesResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError&gt;</code></summary>
+<summary><code>listCategoriesIntegrationsCategoriesGet(options?: RequestOptions): ApiPromise&lt;IntegrationCategoryResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1176,7 +1176,7 @@ Get all integration categories, for filtering the list above.
 ```ts
 try {
   const response = await client.integrations.listCategoriesIntegrationsCategoriesGet();
-  // TODO: Handle 'response' of type IntegrationsCategoriesResponse
+  // TODO: Handle 'response' of type IntegrationCategoryResponse
 } catch (err) {
   // TODO: Handle 'err' of type Integrations.ListCategoriesIntegrationsCategoriesGetError, discriminated with 'err.payload.kind'
 }
@@ -1194,7 +1194,7 @@ try {
 const result = await client.integrations.listCategoriesIntegrationsCategoriesGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type IntegrationsCategoriesResponse
+  // TODO: Use 'result.value' of type IntegrationCategoryResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1210,12 +1210,12 @@ if (result.ok) {
 
 **Direct**: `await client.integrations.listCategoriesIntegrationsCategoriesGet()`
 
-- **OnSuccess**: <code>[IntegrationsCategoriesResponse](src/models/integrations-categories-response.ts)</code>
+- **OnSuccess**: <code>[IntegrationCategoryResponse](src/models/integration-category-response.ts)</code>
 - **OnError**: throws <code>[Integrations.ListCategoriesIntegrationsCategoriesGetError](src/resources/integrations.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.integrations.listCategoriesIntegrationsCategoriesGet().asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationsCategoriesResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError&gt;</code>, with `result.value` of type <code>[IntegrationsCategoriesResponse](src/models/integrations-categories-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationCategoryResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError&gt;</code>, with `result.value` of type <code>[IntegrationCategoryResponse](src/models/integration-category-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1229,7 +1229,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listIntegrationsIntegrationsGet(request?: Integrations.ListIntegrationsIntegrationsGetRequest, options?: RequestOptions): ApiPromise&lt;IntegrationsResponse, Integrations.ListIntegrationsIntegrationsGetError&gt;</code></summary>
+<summary><code>listIntegrationsIntegrationsGet(request?: Integrations.ListIntegrationsIntegrationsGetRequest, options?: RequestOptions): ApiPromise&lt;IntegrationListResponse, Integrations.ListIntegrationsIntegrationsGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1257,7 +1257,7 @@ which cannot connect anything but can still remove what it already has.
 ```ts
 try {
   const response = await client.integrations.listIntegrationsIntegrationsGet();
-  // TODO: Handle 'response' of type IntegrationsResponse
+  // TODO: Handle 'response' of type IntegrationListResponse
 } catch (err) {
   // TODO: Handle 'err' of type Integrations.ListIntegrationsIntegrationsGetError, discriminated with 'err.payload.kind'
 }
@@ -1275,7 +1275,7 @@ try {
 const result = await client.integrations.listIntegrationsIntegrationsGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type IntegrationsResponse
+  // TODO: Use 'result.value' of type IntegrationListResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1291,9 +1291,9 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>limit?</code> | <code>number</code> | Maximum number of results |
+| <code>limit?</code> | <code>[Limit](src/models/unions/limit.ts)</code> | Maximum number of results |
 | <code>offset?</code> | <code>number</code> | Number of results to skip<br>**Default**: 0 |
-| <code>search?</code> | <code>string</code> | Filter by name, description or provider |
+| <code>search?</code> | <code>[Search](src/models/unions/search.ts)</code> | Filter by name, description or provider |
 | <code>popularOnly?</code> | <code>boolean</code> | Only return popular integrations<br>**Default**: false |
 | <code>connectedOnly?</code> | <code>boolean</code> | Only return integrations this project has connected<br>**Default**: false |
 
@@ -1307,12 +1307,12 @@ if (result.ok) {
 
 **Direct**: `await client.integrations.listIntegrationsIntegrationsGet(request)`
 
-- **OnSuccess**: <code>[IntegrationsResponse](src/models/integrations-response.ts)</code>
+- **OnSuccess**: <code>[IntegrationListResponse](src/models/integration-list-response.ts)</code>
 - **OnError**: throws <code>[Integrations.ListIntegrationsIntegrationsGetError](src/resources/integrations.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.integrations.listIntegrationsIntegrationsGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationsResponse, Integrations.ListIntegrationsIntegrationsGetError&gt;</code>, with `result.value` of type <code>[IntegrationsResponse](src/models/integrations-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;IntegrationListResponse, Integrations.ListIntegrationsIntegrationsGetError&gt;</code>, with `result.value` of type <code>[IntegrationListResponse](src/models/integration-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1330,7 +1330,7 @@ if (result.ok) {
 > Source: [Profiles](src/resources/profiles.ts)
 
 <details>
-<summary><code>createProfileProfilesPost(request?: Profiles.CreateProfileProfilesPostRequest, options?: RequestOptions): ApiPromise&lt;ProfilesResponseWithId, Profiles.CreateProfileProfilesPostError&gt;</code></summary>
+<summary><code>createProfileProfilesPost(request?: Profiles.CreateProfileProfilesPostRequest, options?: RequestOptions): ApiPromise&lt;ProfileView, Profiles.CreateProfileProfilesPostError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1359,7 +1359,7 @@ This allows you to later search for the profile using the GET /profiles endpoint
 ```ts
 try {
   const response = await client.profiles.createProfileProfilesPost();
-  // TODO: Handle 'response' of type ProfilesResponseWithId
+  // TODO: Handle 'response' of type ProfileView
 } catch (err) {
   // TODO: Handle 'err' of type Profiles.CreateProfileProfilesPostError, discriminated with 'err.payload.kind'
 }
@@ -1377,7 +1377,7 @@ try {
 const result = await client.profiles.createProfileProfilesPost().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ProfilesResponseWithId
+  // TODO: Use 'result.value' of type ProfileView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1405,12 +1405,12 @@ if (result.ok) {
 
 **Direct**: `await client.profiles.createProfileProfilesPost(request)`
 
-- **OnSuccess**: <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: throws <code>[Profiles.CreateProfileProfilesPostError](src/resources/profiles.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.profiles.createProfileProfilesPost(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfilesResponseWithId, Profiles.CreateProfileProfilesPostError&gt;</code>, with `result.value` of type <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfileView, Profiles.CreateProfileProfilesPostError&gt;</code>, with `result.value` of type <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1515,7 +1515,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getProfileProfilesProfileIdGet(request: Profiles.GetProfileProfilesProfileIdGetRequest, options?: RequestOptions): ApiPromise&lt;ProfilesResponseWithId, Profiles.GetProfileProfilesProfileIdGetError&gt;</code></summary>
+<summary><code>getProfileProfilesProfileIdGet(request: Profiles.GetProfileProfilesProfileIdGetRequest, options?: RequestOptions): ApiPromise&lt;ProfileView, Profiles.GetProfileProfilesProfileIdGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1540,7 +1540,7 @@ try {
   const response = await client.profiles.getProfileProfilesProfileIdGet({
     profileId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type ProfilesResponseWithId
+  // TODO: Handle 'response' of type ProfileView
 } catch (err) {
   // TODO: Handle 'err' of type Profiles.GetProfileProfilesProfileIdGetError, discriminated with 'err.payload.kind'
 }
@@ -1560,7 +1560,7 @@ const result = await client.profiles
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ProfilesResponseWithId
+  // TODO: Use 'result.value' of type ProfileView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1588,12 +1588,12 @@ if (result.ok) {
 
 **Direct**: `await client.profiles.getProfileProfilesProfileIdGet(request)`
 
-- **OnSuccess**: <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: throws <code>[Profiles.GetProfileProfilesProfileIdGetError](src/resources/profiles.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.profiles.getProfileProfilesProfileIdGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfilesResponseWithId, Profiles.GetProfileProfilesProfileIdGetError&gt;</code>, with `result.value` of type <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfileView, Profiles.GetProfileProfilesProfileIdGetError&gt;</code>, with `result.value` of type <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1607,7 +1607,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listProfilesProfilesGet(request?: Profiles.ListProfilesProfilesGetRequest, options?: RequestOptions): ApiPromise&lt;ProfilesResponse, Profiles.ListProfilesProfilesGetError&gt;</code></summary>
+<summary><code>listProfilesProfilesGet(request?: Profiles.ListProfilesProfilesGetRequest, options?: RequestOptions): ApiPromise&lt;ProfileListResponse, Profiles.ListProfilesProfilesGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1636,7 +1636,7 @@ you can later search for that user by passing their identifier as the `query` pa
 ```ts
 try {
   const response = await client.profiles.listProfilesProfilesGet();
-  // TODO: Handle 'response' of type ProfilesResponse
+  // TODO: Handle 'response' of type ProfileListResponse
 } catch (err) {
   // TODO: Handle 'err' of type Profiles.ListProfilesProfilesGetError, discriminated with 'err.payload.kind'
 }
@@ -1654,7 +1654,7 @@ try {
 const result = await client.profiles.listProfilesProfilesGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ProfilesResponse
+  // TODO: Use 'result.value' of type ProfileListResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1672,7 +1672,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>pageSize?</code> | <code>number</code> | -<br>**Default**: 10 |
 | <code>pageNumber?</code> | <code>number</code> | -<br>**Default**: 1 |
-| <code>query?</code> | <code>string</code> | - |
+| <code>query?</code> | <code>[Query](src/models/unions/query.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1684,12 +1684,12 @@ if (result.ok) {
 
 **Direct**: `await client.profiles.listProfilesProfilesGet(request)`
 
-- **OnSuccess**: <code>[ProfilesResponse](src/models/profiles-response.ts)</code>
+- **OnSuccess**: <code>[ProfileListResponse](src/models/profile-list-response.ts)</code>
 - **OnError**: throws <code>[Profiles.ListProfilesProfilesGetError](src/resources/profiles.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.profiles.listProfilesProfilesGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfilesResponse, Profiles.ListProfilesProfilesGetError&gt;</code>, with `result.value` of type <code>[ProfilesResponse](src/models/profiles-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfileListResponse, Profiles.ListProfilesProfilesGetError&gt;</code>, with `result.value` of type <code>[ProfileListResponse](src/models/profile-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1703,7 +1703,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateProfileProfilesProfileIdPatch(request: Profiles.UpdateProfileProfilesProfileIdPatchRequest, options?: RequestOptions): ApiPromise&lt;ProfilesResponseWithId, Profiles.UpdateProfileProfilesProfileIdPatchError&gt;</code></summary>
+<summary><code>updateProfileProfilesProfileIdPatch(request: Profiles.UpdateProfileProfilesProfileIdPatchRequest, options?: RequestOptions): ApiPromise&lt;ProfileView, Profiles.UpdateProfileProfilesProfileIdPatchError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1729,7 +1729,7 @@ try {
     profileId: "00000000-0000-0000-0000-000000000000",
     body: {},
   });
-  // TODO: Handle 'response' of type ProfilesResponseWithId
+  // TODO: Handle 'response' of type ProfileView
 } catch (err) {
   // TODO: Handle 'err' of type Profiles.UpdateProfileProfilesProfileIdPatchError, discriminated with 'err.payload.kind'
 }
@@ -1749,7 +1749,7 @@ const result = await client.profiles
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ProfilesResponseWithId
+  // TODO: Use 'result.value' of type ProfileView
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1778,12 +1778,12 @@ if (result.ok) {
 
 **Direct**: `await client.profiles.updateProfileProfilesProfileIdPatch(request)`
 
-- **OnSuccess**: <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: throws <code>[Profiles.UpdateProfileProfilesProfileIdPatchError](src/resources/profiles.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.profiles.updateProfileProfilesProfileIdPatch(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfilesResponseWithId, Profiles.UpdateProfileProfilesProfileIdPatchError&gt;</code>, with `result.value` of type <code>[ProfilesResponseWithId](src/models/profiles-response-with-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ProfileView, Profiles.UpdateProfileProfilesProfileIdPatchError&gt;</code>, with `result.value` of type <code>[ProfileView](src/models/profile-view.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2158,7 +2158,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getRunStatusRunsRunIdStatusGet(request: Runs.GetRunStatusRunsRunIdStatusGetRequest, options?: RequestOptions): ApiPromise&lt;RunsStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError&gt;</code></summary>
+<summary><code>getRunStatusRunsRunIdStatusGet(request: Runs.GetRunStatusRunsRunIdStatusGetRequest, options?: RequestOptions): ApiPromise&lt;RunStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2186,7 +2186,7 @@ try {
   const response = await client.runs.getRunStatusRunsRunIdStatusGet({
     runId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type RunsStatusResponse
+  // TODO: Handle 'response' of type RunStatusResponse
 } catch (err) {
   // TODO: Handle 'err' of type Runs.GetRunStatusRunsRunIdStatusGetError, discriminated with 'err.payload.kind'
 }
@@ -2206,7 +2206,7 @@ const result = await client.runs
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type RunsStatusResponse
+  // TODO: Use 'result.value' of type RunStatusResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2234,12 +2234,12 @@ if (result.ok) {
 
 **Direct**: `await client.runs.getRunStatusRunsRunIdStatusGet(request)`
 
-- **OnSuccess**: <code>[RunsStatusResponse](src/models/runs-status-response.ts)</code>
+- **OnSuccess**: <code>[RunStatusResponse](src/models/run-status-response.ts)</code>
 - **OnError**: throws <code>[Runs.GetRunStatusRunsRunIdStatusGetError](src/resources/runs.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.runs.getRunStatusRunsRunIdStatusGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;RunsStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError&gt;</code>, with `result.value` of type <code>[RunsStatusResponse](src/models/runs-status-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;RunStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError&gt;</code>, with `result.value` of type <code>[RunStatusResponse](src/models/run-status-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2394,8 +2394,8 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>limit?</code> | <code>number</code> | -<br>**Default**: 50 |
-| <code>cursor?</code> | <code>string</code> | Keyset cursor from a prior response. |
-| <code>sessionId?</code> | <code>string</code> | - |
+| <code>cursor?</code> | <code>[Cursor](src/models/unions/cursor.ts)</code> | Keyset cursor from a prior response. |
+| <code>sessionId?</code> | <code>[Sessionid](src/models/unions/sessionid.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2430,7 +2430,7 @@ if (result.ok) {
 > Source: [Sessions](src/resources/sessions.ts)
 
 <details>
-<summary><code>cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteRequest, options?: RequestOptions): ApiPromise&lt;SessionsQueueResponse, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError&gt;</code></summary>
+<summary><code>cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteRequest, options?: RequestOptions): ApiPromise&lt;QueuedMessage, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2456,7 +2456,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     messageId: 1,
   });
-  // TODO: Handle 'response' of type SessionsQueueResponse
+  // TODO: Handle 'response' of type QueuedMessage
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError, discriminated with 'err.payload.kind'
 }
@@ -2479,7 +2479,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsQueueResponse
+  // TODO: Use 'result.value' of type QueuedMessage
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2508,12 +2508,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request)`
 
-- **OnSuccess**: <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: throws <code>[Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsQueueResponse, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError&gt;</code>, with `result.value` of type <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;QueuedMessage, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError&gt;</code>, with `result.value` of type <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2527,7 +2527,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>createSessionShareSessionsSessionIdSharePost(request: Sessions.CreateSessionShareSessionsSessionIdSharePostRequest, options?: RequestOptions): ApiPromise&lt;SessionsShareResponse, Sessions.CreateSessionShareSessionsSessionIdSharePostError&gt;</code></summary>
+<summary><code>createSessionShareSessionsSessionIdSharePost(request: Sessions.CreateSessionShareSessionsSessionIdSharePostRequest, options?: RequestOptions): ApiPromise&lt;SessionShareInfo, Sessions.CreateSessionShareSessionsSessionIdSharePostError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2554,7 +2554,7 @@ try {
   const response = await client.sessions.createSessionShareSessionsSessionIdSharePost({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type SessionsShareResponse
+  // TODO: Handle 'response' of type SessionShareInfo
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.CreateSessionShareSessionsSessionIdSharePostError, discriminated with 'err.payload.kind'
 }
@@ -2574,7 +2574,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsShareResponse
+  // TODO: Use 'result.value' of type SessionShareInfo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2602,12 +2602,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.createSessionShareSessionsSessionIdSharePost(request)`
 
-- **OnSuccess**: <code>[SessionsShareResponse](src/models/sessions-share-response.ts)</code>
+- **OnSuccess**: <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
 - **OnError**: throws <code>[Sessions.CreateSessionShareSessionsSessionIdSharePostError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.createSessionShareSessionsSessionIdSharePost(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsShareResponse, Sessions.CreateSessionShareSessionsSessionIdSharePostError&gt;</code>, with `result.value` of type <code>[SessionsShareResponse](src/models/sessions-share-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionShareInfo, Sessions.CreateSessionShareSessionsSessionIdSharePostError&gt;</code>, with `result.value` of type <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2725,7 +2725,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getSessionCostSessionsSessionIdCostGet(request: Sessions.GetSessionCostSessionsSessionIdCostGetRequest, options?: RequestOptions): ApiPromise&lt;SessionsCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError&gt;</code></summary>
+<summary><code>getSessionCostSessionsSessionIdCostGet(request: Sessions.GetSessionCostSessionsSessionIdCostGetRequest, options?: RequestOptions): ApiPromise&lt;SessionCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2762,7 +2762,7 @@ try {
   const response = await client.sessions.getSessionCostSessionsSessionIdCostGet({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type SessionsCostResponse
+  // TODO: Handle 'response' of type SessionCostResponse
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.GetSessionCostSessionsSessionIdCostGetError, discriminated with 'err.payload.kind'
 }
@@ -2782,7 +2782,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsCostResponse
+  // TODO: Use 'result.value' of type SessionCostResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2810,12 +2810,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.getSessionCostSessionsSessionIdCostGet(request)`
 
-- **OnSuccess**: <code>[SessionsCostResponse](src/models/sessions-cost-response.ts)</code>
+- **OnSuccess**: <code>[SessionCostResponse](src/models/session-cost-response.ts)</code>
 - **OnError**: throws <code>[Sessions.GetSessionCostSessionsSessionIdCostGetError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.getSessionCostSessionsSessionIdCostGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError&gt;</code>, with `result.value` of type <code>[SessionsCostResponse](src/models/sessions-cost-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError&gt;</code>, with `result.value` of type <code>[SessionCostResponse](src/models/session-cost-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2829,7 +2829,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetRequest, options?: RequestOptions): ApiPromise&lt;SessionsQueueResponse, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError&gt;</code></summary>
+<summary><code>getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetRequest, options?: RequestOptions): ApiPromise&lt;QueuedMessage, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2855,7 +2855,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     messageId: 1,
   });
-  // TODO: Handle 'response' of type SessionsQueueResponse
+  // TODO: Handle 'response' of type QueuedMessage
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError, discriminated with 'err.payload.kind'
 }
@@ -2878,7 +2878,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsQueueResponse
+  // TODO: Use 'result.value' of type QueuedMessage
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2907,12 +2907,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request)`
 
-- **OnSuccess**: <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: throws <code>[Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsQueueResponse, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError&gt;</code>, with `result.value` of type <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;QueuedMessage, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError&gt;</code>, with `result.value` of type <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2926,7 +2926,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getSessionSessionsSessionIdGet(request: Sessions.GetSessionSessionsSessionIdGetRequest, options?: RequestOptions): ApiPromise&lt;SessionsResponseWithSessionId, Sessions.GetSessionSessionsSessionIdGetError&gt;</code></summary>
+<summary><code>getSessionSessionsSessionIdGet(request: Sessions.GetSessionSessionsSessionIdGetRequest, options?: RequestOptions): ApiPromise&lt;SessionInfo, Sessions.GetSessionSessionsSessionIdGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2954,7 +2954,7 @@ try {
   const response = await client.sessions.getSessionSessionsSessionIdGet({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type SessionsResponseWithSessionId
+  // TODO: Handle 'response' of type SessionInfo
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.GetSessionSessionsSessionIdGetError, discriminated with 'err.payload.kind'
 }
@@ -2974,7 +2974,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsResponseWithSessionId
+  // TODO: Use 'result.value' of type SessionInfo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3002,12 +3002,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.getSessionSessionsSessionIdGet(request)`
 
-- **OnSuccess**: <code>[SessionsResponseWithSessionId](src/models/sessions-response-with-session-id.ts)</code>
+- **OnSuccess**: <code>[SessionInfo](src/models/session-info.ts)</code>
 - **OnError**: throws <code>[Sessions.GetSessionSessionsSessionIdGetError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.getSessionSessionsSessionIdGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsResponseWithSessionId, Sessions.GetSessionSessionsSessionIdGetError&gt;</code>, with `result.value` of type <code>[SessionsResponseWithSessionId](src/models/sessions-response-with-session-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionInfo, Sessions.GetSessionSessionsSessionIdGetError&gt;</code>, with `result.value` of type <code>[SessionInfo](src/models/session-info.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3021,7 +3021,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>getSessionShareSessionsSessionIdShareGet(request: Sessions.GetSessionShareSessionsSessionIdShareGetRequest, options?: RequestOptions): ApiPromise&lt;SessionShareInfo, Sessions.GetSessionShareSessionsSessionIdShareGetError&gt;</code></summary>
+<summary><code>getSessionShareSessionsSessionIdShareGet(request: Sessions.GetSessionShareSessionsSessionIdShareGetRequest, options?: RequestOptions): ApiPromise&lt;ResponseGetSessionShareSessionsSessionIdShareGet, Sessions.GetSessionShareSessionsSessionIdShareGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3046,7 +3046,7 @@ try {
   const response = await client.sessions.getSessionShareSessionsSessionIdShareGet({
     sessionId: "00000000-0000-0000-0000-000000000000",
   });
-  // TODO: Handle 'response' of type SessionShareInfo
+  // TODO: Handle 'response' of type ResponseGetSessionShareSessionsSessionIdShareGet
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.GetSessionShareSessionsSessionIdShareGetError, discriminated with 'err.payload.kind'
 }
@@ -3066,7 +3066,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionShareInfo
+  // TODO: Use 'result.value' of type ResponseGetSessionShareSessionsSessionIdShareGet
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3094,12 +3094,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.getSessionShareSessionsSessionIdShareGet(request)`
 
-- **OnSuccess**: <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
+- **OnSuccess**: <code>[ResponseGetSessionShareSessionsSessionIdShareGet](src/models/unions/response-get-session-share-sessions-session-id-share-get.ts)</code>
 - **OnError**: throws <code>[Sessions.GetSessionShareSessionsSessionIdShareGetError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.getSessionShareSessionsSessionIdShareGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionShareInfo, Sessions.GetSessionShareSessionsSessionIdShareGetError&gt;</code>, with `result.value` of type <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ResponseGetSessionShareSessionsSessionIdShareGet, Sessions.GetSessionShareSessionsSessionIdShareGetError&gt;</code>, with `result.value` of type <code>[ResponseGetSessionShareSessionsSessionIdShareGet](src/models/unions/response-get-session-share-sessions-session-id-share-get.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3222,7 +3222,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>listSessionsSessionsGet(request?: Sessions.ListSessionsSessionsGetRequest, options?: RequestOptions): ApiPromise&lt;SessionsResponse, Sessions.ListSessionsSessionsGetError&gt;</code></summary>
+<summary><code>listSessionsSessionsGet(request?: Sessions.ListSessionsSessionsGetRequest, options?: RequestOptions): ApiPromise&lt;SessionListResponse, Sessions.ListSessionsSessionsGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3257,7 +3257,7 @@ projects with many sessions.
 ```ts
 try {
   const response = await client.sessions.listSessionsSessionsGet();
-  // TODO: Handle 'response' of type SessionsResponse
+  // TODO: Handle 'response' of type SessionListResponse
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.ListSessionsSessionsGetError, discriminated with 'err.payload.kind'
 }
@@ -3275,7 +3275,7 @@ try {
 const result = await client.sessions.listSessionsSessionsGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsResponse
+  // TODO: Use 'result.value' of type SessionListResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3292,7 +3292,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>limit?</code> | <code>number</code> | Max sessions per page (max 100).<br>**Default**: 20 |
-| <code>cursor?</code> | <code>string</code> | Keyset cursor from a prior response. |
+| <code>cursor?</code> | <code>[Cursor](src/models/unions/cursor.ts)</code> | Keyset cursor from a prior response. |
 
 </dd>
 </dl>
@@ -3304,12 +3304,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.listSessionsSessionsGet(request)`
 
-- **OnSuccess**: <code>[SessionsResponse](src/models/sessions-response.ts)</code>
+- **OnSuccess**: <code>[SessionListResponse](src/models/session-list-response.ts)</code>
 - **OnError**: throws <code>[Sessions.ListSessionsSessionsGetError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.listSessionsSessionsGet(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsResponse, Sessions.ListSessionsSessionsGetError&gt;</code>, with `result.value` of type <code>[SessionsResponse](src/models/sessions-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionListResponse, Sessions.ListSessionsSessionsGetError&gt;</code>, with `result.value` of type <code>[SessionListResponse](src/models/session-list-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3420,7 +3420,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>queueSessionMessageSessionsSessionIdQueuePost(request: Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest, options?: RequestOptions): ApiPromise&lt;SessionsQueueResponse, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError&gt;</code></summary>
+<summary><code>queueSessionMessageSessionsSessionIdQueuePost(request: Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest, options?: RequestOptions): ApiPromise&lt;QueuedMessage, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3450,7 +3450,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     body: { text: "some example string" },
   });
-  // TODO: Handle 'response' of type SessionsQueueResponse
+  // TODO: Handle 'response' of type QueuedMessage
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.QueueSessionMessageSessionsSessionIdQueuePostError, discriminated with 'err.payload.kind'
 }
@@ -3473,7 +3473,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsQueueResponse
+  // TODO: Use 'result.value' of type QueuedMessage
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3490,7 +3490,7 @@ if (result.ok) {
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>sessionId</code> | <code>string</code> | - |
-| <code>xV4QueueDeduplicate?</code> | <code>string</code> | - |
+| <code>xV4QueueDeduplicate?</code> | <code>[XV4QueueDeduplicate](src/models/unions/xv4-queue-deduplicate.ts)</code> | - |
 | <code>body</code> | <code>[QueueMessageRequest](src/models/queue-message-request.ts)</code> | - |
 
 </dd>
@@ -3503,12 +3503,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.queueSessionMessageSessionsSessionIdQueuePost(request)`
 
-- **OnSuccess**: <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: throws <code>[Sessions.QueueSessionMessageSessionsSessionIdQueuePostError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.queueSessionMessageSessionsSessionIdQueuePost(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsQueueResponse, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError&gt;</code>, with `result.value` of type <code>[SessionsQueueResponse](src/models/sessions-queue-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;QueuedMessage, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError&gt;</code>, with `result.value` of type <code>[QueuedMessage](src/models/queued-message.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3619,7 +3619,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateSessionSessionsSessionIdPatch(request: Sessions.UpdateSessionSessionsSessionIdPatchRequest, options?: RequestOptions): ApiPromise&lt;SessionsResponseWithSessionId, Sessions.UpdateSessionSessionsSessionIdPatchError&gt;</code></summary>
+<summary><code>updateSessionSessionsSessionIdPatch(request: Sessions.UpdateSessionSessionsSessionIdPatchRequest, options?: RequestOptions): ApiPromise&lt;SessionInfo, Sessions.UpdateSessionSessionsSessionIdPatchError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3651,7 +3651,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     body: {},
   });
-  // TODO: Handle 'response' of type SessionsResponseWithSessionId
+  // TODO: Handle 'response' of type SessionInfo
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.UpdateSessionSessionsSessionIdPatchError, discriminated with 'err.payload.kind'
 }
@@ -3671,7 +3671,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsResponseWithSessionId
+  // TODO: Use 'result.value' of type SessionInfo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3700,12 +3700,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.updateSessionSessionsSessionIdPatch(request)`
 
-- **OnSuccess**: <code>[SessionsResponseWithSessionId](src/models/sessions-response-with-session-id.ts)</code>
+- **OnSuccess**: <code>[SessionInfo](src/models/session-info.ts)</code>
 - **OnError**: throws <code>[Sessions.UpdateSessionSessionsSessionIdPatchError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.updateSessionSessionsSessionIdPatch(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsResponseWithSessionId, Sessions.UpdateSessionSessionsSessionIdPatchError&gt;</code>, with `result.value` of type <code>[SessionsResponseWithSessionId](src/models/sessions-response-with-session-id.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionInfo, Sessions.UpdateSessionSessionsSessionIdPatchError&gt;</code>, with `result.value` of type <code>[SessionInfo](src/models/session-info.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3719,7 +3719,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>updateSessionShareSessionsSessionIdSharePut(request: Sessions.UpdateSessionShareSessionsSessionIdSharePutRequest, options?: RequestOptions): ApiPromise&lt;SessionsShareResponse, Sessions.UpdateSessionShareSessionsSessionIdSharePutError&gt;</code></summary>
+<summary><code>updateSessionShareSessionsSessionIdSharePut(request: Sessions.UpdateSessionShareSessionsSessionIdSharePutRequest, options?: RequestOptions): ApiPromise&lt;SessionShareInfo, Sessions.UpdateSessionShareSessionsSessionIdSharePutError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3745,7 +3745,7 @@ try {
     sessionId: "00000000-0000-0000-0000-000000000000",
     body: { isActive: true },
   });
-  // TODO: Handle 'response' of type SessionsShareResponse
+  // TODO: Handle 'response' of type SessionShareInfo
 } catch (err) {
   // TODO: Handle 'err' of type Sessions.UpdateSessionShareSessionsSessionIdSharePutError, discriminated with 'err.payload.kind'
 }
@@ -3768,7 +3768,7 @@ const result = await client.sessions
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type SessionsShareResponse
+  // TODO: Use 'result.value' of type SessionShareInfo
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3797,12 +3797,12 @@ if (result.ok) {
 
 **Direct**: `await client.sessions.updateSessionShareSessionsSessionIdSharePut(request)`
 
-- **OnSuccess**: <code>[SessionsShareResponse](src/models/sessions-share-response.ts)</code>
+- **OnSuccess**: <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
 - **OnError**: throws <code>[Sessions.UpdateSessionShareSessionsSessionIdSharePutError](src/resources/sessions.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.sessions.updateSessionShareSessionsSessionIdSharePut(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionsShareResponse, Sessions.UpdateSessionShareSessionsSessionIdSharePutError&gt;</code>, with `result.value` of type <code>[SessionsShareResponse](src/models/sessions-share-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;SessionShareInfo, Sessions.UpdateSessionShareSessionsSessionIdSharePutError&gt;</code>, with `result.value` of type <code>[SessionShareInfo](src/models/session-share-info.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3820,7 +3820,7 @@ if (result.ok) {
 > Source: [Wallets](src/resources/wallets.ts)
 
 <details>
-<summary><code>getStripeLinkStatusStripeLinkGet(options?: RequestOptions): ApiPromise&lt;StripeLinkResponse, Wallets.GetStripeLinkStatusStripeLinkGetError&gt;</code></summary>
+<summary><code>getStripeLinkStatusStripeLinkGet(options?: RequestOptions): ApiPromise&lt;StripeLinkStatusResponse, Wallets.GetStripeLinkStatusStripeLinkGetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3847,7 +3847,7 @@ which is validated again there against this same project.
 ```ts
 try {
   const response = await client.wallets.getStripeLinkStatusStripeLinkGet();
-  // TODO: Handle 'response' of type StripeLinkResponse
+  // TODO: Handle 'response' of type StripeLinkStatusResponse
 } catch (err) {
   // TODO: Handle 'err' of type Wallets.GetStripeLinkStatusStripeLinkGetError, discriminated with 'err.payload.kind'
 }
@@ -3865,7 +3865,7 @@ try {
 const result = await client.wallets.getStripeLinkStatusStripeLinkGet().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type StripeLinkResponse
+  // TODO: Use 'result.value' of type StripeLinkStatusResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3881,12 +3881,12 @@ if (result.ok) {
 
 **Direct**: `await client.wallets.getStripeLinkStatusStripeLinkGet()`
 
-- **OnSuccess**: <code>[StripeLinkResponse](src/models/stripe-link-response.ts)</code>
+- **OnSuccess**: <code>[StripeLinkStatusResponse](src/models/stripe-link-status-response.ts)</code>
 - **OnError**: throws <code>[Wallets.GetStripeLinkStatusStripeLinkGetError](src/resources/wallets.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.wallets.getStripeLinkStatusStripeLinkGet().asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StripeLinkResponse, Wallets.GetStripeLinkStatusStripeLinkGetError&gt;</code>, with `result.value` of type <code>[StripeLinkResponse](src/models/stripe-link-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;StripeLinkStatusResponse, Wallets.GetStripeLinkStatusStripeLinkGetError&gt;</code>, with `result.value` of type <code>[StripeLinkStatusResponse](src/models/stripe-link-status-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[BrowserUseError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4499,9 +4499,9 @@ if (result.ok) {
 | <code>workspaceId</code> | <code>string</code> | - |
 | <code>prefix?</code> | <code>string</code> | - |
 | <code>limit?</code> | <code>number</code> | -<br>**Default**: 50 |
-| <code>cursor?</code> | <code>string</code> | - |
+| <code>cursor?</code> | <code>[Cursor](src/models/unions/cursor.ts)</code> | - |
 | <code>includeUrls?</code> | <code>boolean</code> | -<br>**Default**: false |
-| <code>contentDisposition?</code> | <code>[Contentdisposition](src/models/contentdisposition.ts)</code> | - |
+| <code>contentDisposition?</code> | <code>[ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet](src/models/unions/contentdisposition-list-workspace-files-workspaces-workspace-id-files-get.ts)</code> | - |
 
 </dd>
 </dl>

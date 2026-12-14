@@ -37,7 +37,7 @@ Accessor: `client.runs` · Source: `src/resources/runs.ts` · 7 operations · Re
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `RunCreateResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Runs.CreateRunRunsPostError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error400"` [400] no body · `"runs402ErrorCreateRunRunsPost"` [402] `Runs402ErrorCreateRunRunsPost` · `"error403"` [403] no body · `"error404"` [404] no body · `"error409"` [409] no body · `"error429"` [429] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error400"` [400] no body · `"apiKeySpendLimitError"` [402] `ApiKeySpendLimitError` · `"error403"` [403] no body · `"error404"` [404] no body · `"error409"` [409] no body · `"error429"` [429] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Runs.CreateRunRunsPostRequest` (1):
 
@@ -49,7 +49,7 @@ Accessor: `client.runs` · Source: `src/resources/runs.ts` · 7 operations · Re
 | --- | --- | --- |
 | `RunCreateRequest` | `runCreateRequestSchema` | `src/models/run-create-request.ts` |
 | `RunCreateResponse` | `runCreateResponseSchema` | `src/models/run-create-response.ts` |
-| `Runs402ErrorCreateRunRunsPost` | `runs402ErrorCreateRunRunsPostSchema` | `src/models/runs402-error-create-run-runs-post.ts` |
+| `ApiKeySpendLimitError` | `apiKeySpendLimitErrorSchema` | `src/models/api-key-spend-limit-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### getRunEventsRunsRunIdEventsGet
@@ -99,11 +99,11 @@ Accessor: `client.runs` · Source: `src/resources/runs.ts` · 7 operations · Re
 
 ### getRunStatusRunsRunIdStatusGet
 
-- **Signature**: `getRunStatusRunsRunIdStatusGet(request: Runs.GetRunStatusRunsRunIdStatusGetRequest, options?: RequestOptions): ApiPromise<RunsStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError>`
+- **Signature**: `getRunStatusRunsRunIdStatusGet(request: Runs.GetRunStatusRunsRunIdStatusGetRequest, options?: RequestOptions): ApiPromise<RunStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError>`
 - **Wire**: `GET /runs/{run_id}/status`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `RunsStatusResponse`
+- **Returns**: `RunStatusResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Runs.GetRunStatusRunsRunIdStatusGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -115,7 +115,7 @@ Accessor: `client.runs` · Source: `src/resources/runs.ts` · 7 operations · Re
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `RunsStatusResponse` | `runsStatusResponseSchema` | `src/models/runs-status-response.ts` |
+| `RunStatusResponse` | `runStatusResponseSchema` | `src/models/run-status-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listRunAttachmentsRunsRunIdAttachmentsGet
@@ -154,11 +154,13 @@ Accessor: `client.runs` · Source: `src/resources/runs.ts` · 7 operations · Re
 | Field | Channel | Type | Req | Default |
 | --- | --- | --- | --- | --- |
 | `limit` | `query` | `number` | no | `50` |
-| `cursor` | `query` | `string` | no | — |
-| `sessionId` | `query` | `string` | no | — |
+| `cursor` | `query` | `Cursor` | no | — |
+| `sessionId` | `query` | `Sessionid` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
+| `Cursor` | `cursorSchema` | `src/models/unions/cursor.ts` |
+| `Sessionid` | `sessionidSchema` | `src/models/unions/sessionid.ts` |
 | `RunListResponse` | `runListResponseSchema` | `src/models/run-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 

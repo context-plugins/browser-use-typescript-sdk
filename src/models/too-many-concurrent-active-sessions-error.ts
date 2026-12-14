@@ -1,10 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 
-/**
- * Error response when user has too many concurrent active sessions, Error response when there are
- * insufficient credits, Error response when a profile is not found
- */
+/** Error response when user has too many concurrent active sessions */
 export type TooManyConcurrentActiveSessionsError = {
   /**
    * @default "Too many concurrent active sessions. Please wait for one to finish, kill one, or

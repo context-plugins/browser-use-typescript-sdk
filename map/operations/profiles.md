@@ -8,14 +8,14 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 
 ### createProfileProfilesPost
 
-- **Signature**: `createProfileProfilesPost(request?: Profiles.CreateProfileProfilesPostRequest, options?: RequestOptions): ApiPromise<ProfilesResponseWithId, Profiles.CreateProfileProfilesPostError>`
+- **Signature**: `createProfileProfilesPost(request?: Profiles.CreateProfileProfilesPostRequest, options?: RequestOptions): ApiPromise<ProfileView, Profiles.CreateProfileProfilesPostError>`
 - **Wire**: `POST /profiles`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field. **Optional**: omit it and the request carries no body and no `Content-Type` header at all
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ProfilesResponseWithId`
+- **Returns**: `ProfileView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Profiles.CreateProfileProfilesPostError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"profiles402ErrorCreateProfileProfilesPost"` [402] `Profiles402ErrorCreateProfileProfilesPost` · `"validationError"` [422] `ValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"insufficientCreditsError"` [402] `InsufficientCreditsError` · `"validationError"` [422] `ValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Profiles.CreateProfileProfilesPostRequest` (1):
 
@@ -26,8 +26,8 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ProfileCreateRequest` | `profileCreateRequestSchema` | `src/models/profile-create-request.ts` |
-| `ProfilesResponseWithId` | `profilesResponseWithIdSchema` | `src/models/profiles-response-with-id.ts` |
-| `Profiles402ErrorCreateProfileProfilesPost` | `profiles402ErrorCreateProfileProfilesPostSchema` | `src/models/profiles402-error-create-profile-profiles-post.ts` |
+| `ProfileView` | `profileViewSchema` | `src/models/profile-view.ts` |
+| `InsufficientCreditsError` | `insufficientCreditsErrorSchema` | `src/models/insufficient-credits-error.ts` |
 | `ValidationError` | `validationErrorSchema` | `src/models/validation-error.ts` |
 
 ### deleteBrowserProfileProfilesProfileIdDelete
@@ -53,13 +53,13 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 
 ### getProfileProfilesProfileIdGet
 
-- **Signature**: `getProfileProfilesProfileIdGet(request: Profiles.GetProfileProfilesProfileIdGetRequest, options?: RequestOptions): ApiPromise<ProfilesResponseWithId, Profiles.GetProfileProfilesProfileIdGetError>`
+- **Signature**: `getProfileProfilesProfileIdGet(request: Profiles.GetProfileProfilesProfileIdGetRequest, options?: RequestOptions): ApiPromise<ProfileView, Profiles.GetProfileProfilesProfileIdGetError>`
 - **Wire**: `GET /profiles/{profile_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ProfilesResponseWithId`
+- **Returns**: `ProfileView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Profiles.GetProfileProfilesProfileIdGetError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"profiles404ErrorModel"` [404] `Profiles404ErrorModel` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"profileNotFoundError"` [404] `ProfileNotFoundError` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Profiles.GetProfileProfilesProfileIdGetRequest` (1):
 
@@ -69,17 +69,17 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ProfilesResponseWithId` | `profilesResponseWithIdSchema` | `src/models/profiles-response-with-id.ts` |
-| `Profiles404ErrorModel` | `profiles404ErrorModelSchema` | `src/models/profiles404-error-model.ts` |
+| `ProfileView` | `profileViewSchema` | `src/models/profile-view.ts` |
+| `ProfileNotFoundError` | `profileNotFoundErrorSchema` | `src/models/profile-not-found-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listProfilesProfilesGet
 
-- **Signature**: `listProfilesProfilesGet(request?: Profiles.ListProfilesProfilesGetRequest, options?: RequestOptions): ApiPromise<ProfilesResponse, Profiles.ListProfilesProfilesGetError>`
+- **Signature**: `listProfilesProfilesGet(request?: Profiles.ListProfilesProfilesGetRequest, options?: RequestOptions): ApiPromise<ProfileListResponse, Profiles.ListProfilesProfilesGetError>`
 - **Wire**: `GET /profiles`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `ProfilesResponse`
+- **Returns**: `ProfileListResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Profiles.ListProfilesProfilesGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -89,23 +89,24 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 | --- | --- | --- | --- | --- |
 | `pageSize` | `query` | `number` | no | `10` |
 | `pageNumber` | `query` | `number` | no | `1` |
-| `query` | `query` | `string` | no | — |
+| `query` | `query` | `Query` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ProfilesResponse` | `profilesResponseSchema` | `src/models/profiles-response.ts` |
+| `Query` | `querySchema` | `src/models/unions/query.ts` |
+| `ProfileListResponse` | `profileListResponseSchema` | `src/models/profile-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### updateProfileProfilesProfileIdPatch
 
-- **Signature**: `updateProfileProfilesProfileIdPatch(request: Profiles.UpdateProfileProfilesProfileIdPatchRequest, options?: RequestOptions): ApiPromise<ProfilesResponseWithId, Profiles.UpdateProfileProfilesProfileIdPatchError>`
+- **Signature**: `updateProfileProfilesProfileIdPatch(request: Profiles.UpdateProfileProfilesProfileIdPatchRequest, options?: RequestOptions): ApiPromise<ProfileView, Profiles.UpdateProfileProfilesProfileIdPatchError>`
 - **Wire**: `PATCH /profiles/{profile_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ProfilesResponseWithId`
+- **Returns**: `ProfileView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Profiles.UpdateProfileProfilesProfileIdPatchError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"profiles404ErrorModel"` [404] `Profiles404ErrorModel` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"profileNotFoundError"` [404] `ProfileNotFoundError` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Profiles.UpdateProfileProfilesProfileIdPatchRequest` (2):
 
@@ -117,7 +118,7 @@ Accessor: `client.profiles` · Source: `src/resources/profiles.ts` · 5 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ProfileUpdateRequest` | `profileUpdateRequestSchema` | `src/models/profile-update-request.ts` |
-| `ProfilesResponseWithId` | `profilesResponseWithIdSchema` | `src/models/profiles-response-with-id.ts` |
-| `Profiles404ErrorModel` | `profiles404ErrorModelSchema` | `src/models/profiles404-error-model.ts` |
+| `ProfileView` | `profileViewSchema` | `src/models/profile-view.ts` |
+| `ProfileNotFoundError` | `profileNotFoundErrorSchema` | `src/models/profile-not-found-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 

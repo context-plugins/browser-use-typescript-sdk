@@ -9,26 +9,15 @@ import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
 import {
-  profileCreateRequestInternalSchema,
-  type ProfileCreateRequest,
-} from "../models/profile-create-request.js";
-import {
-  profileUpdateRequestInternalSchema,
-  type ProfileUpdateRequest,
-} from "../models/profile-update-request.js";
-import {
-  profilesResponseWithIdSchema,
-  type ProfilesResponseWithId,
-} from "../models/profiles-response-with-id.js";
-import { profilesResponseSchema, type ProfilesResponse } from "../models/profiles-response.js";
-import {
-  profiles402ErrorCreateProfileProfilesPostSchema,
-  type Profiles402ErrorCreateProfileProfilesPost,
-} from "../models/profiles402-error-create-profile-profiles-post.js";
-import {
-  profiles404ErrorModelSchema,
-  type Profiles404ErrorModel,
-} from "../models/profiles404-error-model.js";
+  insufficientCreditsErrorSchema,
+  type InsufficientCreditsError,
+} from "../models/insufficient-credits-error.js";
+import { profileCreateRequestSchema, type ProfileCreateRequest } from "../models/profile-create-request.js";
+import { profileListResponseSchema, type ProfileListResponse } from "../models/profile-list-response.js";
+import { profileNotFoundErrorSchema, type ProfileNotFoundError } from "../models/profile-not-found-error.js";
+import { profileUpdateRequestSchema, type ProfileUpdateRequest } from "../models/profile-update-request.js";
+import { profileViewSchema, type ProfileView } from "../models/profile-view.js";
+import { queryInternalSchema, querySchema, type Query } from "../models/unions/query.js";
 import { validationErrorSchema, type ValidationError } from "../models/validation-error.js";
 import type { Servers } from "../servers.js";
 
@@ -44,7 +33,7 @@ export class Profiles {
   }
 
   /**
-   * create_profile_profiles_post
+   * Create Profile
    *
    * @remarks
    * Profiles allow you to preserve the state of the browser between tasks.
@@ -68,7 +57,7 @@ export class Profiles {
   createProfileProfilesPost(
     request: Profiles.CreateProfileProfilesPostRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<ProfilesResponseWithId, Profiles.CreateProfileProfilesPostError> {
+  ): ApiPromise<ProfileView, Profiles.CreateProfileProfilesPostError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -80,11 +69,11 @@ export class Profiles {
         body: {
           kind: "json",
           value: request.body,
-          schema: s.optional(s.lazy(() => profileCreateRequestInternalSchema)),
+          schema: s.optional(s.lazy(() => profileCreateRequestSchema)),
         },
       },
       {
-        success: { kind: "json", schema: profilesResponseWithIdSchema },
+        success: { kind: "json", schema: profileViewSchema },
         errorFactory: Profiles.CreateProfileProfilesPostError,
       },
       options,
@@ -92,7 +81,7 @@ export class Profiles {
   }
 
   /**
-   * delete_browser_profile_profiles__profile_id__delete
+   * Delete Browser Profile
    *
    * @remarks
    * Permanently delete a browser profile and its configuration.
@@ -129,7 +118,7 @@ export class Profiles {
   }
 
   /**
-   * get_profile_profiles__profile_id__get
+   * Get Profile
    *
    * @remarks
    * Get profile details.
@@ -146,7 +135,7 @@ export class Profiles {
   getProfileProfilesProfileIdGet(
     request: Profiles.GetProfileProfilesProfileIdGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<ProfilesResponseWithId, Profiles.GetProfileProfilesProfileIdGetError> {
+  ): ApiPromise<ProfileView, Profiles.GetProfileProfilesProfileIdGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -158,7 +147,7 @@ export class Profiles {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: profilesResponseWithIdSchema },
+        success: { kind: "json", schema: profileViewSchema },
         errorFactory: Profiles.GetProfileProfilesProfileIdGetError,
       },
       options,
@@ -166,7 +155,7 @@ export class Profiles {
   }
 
   /**
-   * list_profiles_profiles_get
+   * List Profiles
    *
    * @remarks
    * Get paginated list of profiles.
@@ -189,7 +178,7 @@ export class Profiles {
   listProfilesProfilesGet(
     request: Profiles.ListProfilesProfilesGetRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<ProfilesResponse, Profiles.ListProfilesProfilesGetError> {
+  ): ApiPromise<ProfileListResponse, Profiles.ListProfilesProfilesGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -199,13 +188,13 @@ export class Profiles {
         query: [
           { name: "pageSize", value: request.pageSize, schema: s.defaulted(s.int(), 10) },
           { name: "pageNumber", value: request.pageNumber, schema: s.defaulted(s.int(), 1) },
-          { name: "query", value: request.query, schema: s.optional(s.string()) },
+          { name: "query", value: request.query, schema: s.optional(s.lazy(() => queryInternalSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: profilesResponseSchema },
+        success: { kind: "json", schema: profileListResponseSchema },
         errorFactory: Profiles.ListProfilesProfilesGetError,
       },
       options,
@@ -213,7 +202,7 @@ export class Profiles {
   }
 
   /**
-   * update_profile_profiles__profile_id__patch
+   * Update Profile
    *
    * @remarks
    * Update a browser profile's information.
@@ -230,7 +219,7 @@ export class Profiles {
   updateProfileProfilesProfileIdPatch(
     request: Profiles.UpdateProfileProfilesProfileIdPatchRequest,
     options?: RequestOptions,
-  ): ApiPromise<ProfilesResponseWithId, Profiles.UpdateProfileProfilesProfileIdPatchError> {
+  ): ApiPromise<ProfileView, Profiles.UpdateProfileProfilesProfileIdPatchError> {
     return this.#rawClient.execute(
       {
         method: "PATCH",
@@ -239,10 +228,10 @@ export class Profiles {
         pathParams: [{ name: "profile_id", value: request.profileId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: profileUpdateRequestInternalSchema },
+        body: { kind: "json", value: request.body, schema: profileUpdateRequestSchema },
       },
       {
-        success: { kind: "json", schema: profilesResponseWithIdSchema },
+        success: { kind: "json", schema: profileViewSchema },
         errorFactory: Profiles.UpdateProfileProfilesProfileIdPatchError,
       },
       options,
@@ -257,15 +246,15 @@ export namespace Profiles {
 
   export class CreateProfileProfilesPostError extends ApiError {
     declare readonly payload:
-      | Declared<"profiles402ErrorCreateProfileProfilesPost", Profiles402ErrorCreateProfileProfilesPost>
+      | Declared<"insufficientCreditsError", InsufficientCreditsError>
       | Declared<"validationError", ValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateProfileProfilesPostError> = [
       {
         on: 402,
-        kind: "profiles402ErrorCreateProfileProfilesPost",
-        decode: { kind: "json", schema: profiles402ErrorCreateProfileProfilesPostSchema },
+        kind: "insufficientCreditsError",
+        decode: { kind: "json", schema: insufficientCreditsErrorSchema },
       },
       { on: 422, kind: "validationError", decode: { kind: "json", schema: validationErrorSchema } },
     ];
@@ -289,16 +278,12 @@ export namespace Profiles {
 
   export class GetProfileProfilesProfileIdGetError extends ApiError {
     declare readonly payload:
-      | Declared<"profiles404ErrorModel", Profiles404ErrorModel>
+      | Declared<"profileNotFoundError", ProfileNotFoundError>
       | Declared<"httpValidationError", HttpValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetProfileProfilesProfileIdGetError> = [
-      {
-        on: 404,
-        kind: "profiles404ErrorModel",
-        decode: { kind: "json", schema: profiles404ErrorModelSchema },
-      },
+      { on: 404, kind: "profileNotFoundError", decode: { kind: "json", schema: profileNotFoundErrorSchema } },
       { on: 422, kind: "httpValidationError", decode: { kind: "json", schema: httpValidationErrorSchema } },
     ];
   }
@@ -308,7 +293,7 @@ export namespace Profiles {
     pageSize?: number;
     /** @default 1 */
     pageNumber?: number;
-    query?: string;
+    query?: Query;
   };
 
   export const listProfilesProfilesGetRequestSchema: Schema<ListProfilesProfilesGetRequest> = s.lazySchema(
@@ -316,7 +301,7 @@ export namespace Profiles {
       s.object<ListProfilesProfilesGetRequest>({
         pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 10),
         pageNumber: s.defaulted(s.int().check(s.gte(1)), 1),
-        query: s.optional(s.string().check(s.maxLength(200))),
+        query: s.optional(s.lazy(() => querySchema)),
       }),
   );
 
@@ -335,16 +320,12 @@ export namespace Profiles {
 
   export class UpdateProfileProfilesProfileIdPatchError extends ApiError {
     declare readonly payload:
-      | Declared<"profiles404ErrorModel", Profiles404ErrorModel>
+      | Declared<"profileNotFoundError", ProfileNotFoundError>
       | Declared<"httpValidationError", HttpValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateProfileProfilesProfileIdPatchError> = [
-      {
-        on: 404,
-        kind: "profiles404ErrorModel",
-        decode: { kind: "json", schema: profiles404ErrorModelSchema },
-      },
+      { on: 404, kind: "profileNotFoundError", decode: { kind: "json", schema: profileNotFoundErrorSchema } },
       { on: 422, kind: "httpValidationError", decode: { kind: "json", schema: httpValidationErrorSchema } },
     ];
   }

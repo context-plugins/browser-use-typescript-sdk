@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { status3Schema, type Status3 } from "./status3.js";
+import { statusRunAttachmentSchema, type StatusRunAttachment } from "./status-run-attachment.js";
 
 export type RunAttachment = {
   id: string;
@@ -8,7 +8,8 @@ export type RunAttachment = {
   name: string;
   contentType: string;
   sizeBytes: number;
-  status: Status3;
+  /** "pending" | "uploaded". */
+  status: StatusRunAttachment;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -19,7 +20,7 @@ export const runAttachmentSchema: Schema<RunAttachment> = s.object<RunAttachment
     name: s.string(),
     contentType: s.string(),
     sizeBytes: s.int(),
-    status: status3Schema,
+    status: statusRunAttachmentSchema,
   },
   { additionalProperties: s.json() },
 );

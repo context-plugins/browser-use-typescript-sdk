@@ -9,7 +9,10 @@ import {
   type AgentCardWalletListResponse,
 } from "../models/agent-card-wallet-list-response.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
-import { stripeLinkResponseSchema, type StripeLinkResponse } from "../models/stripe-link-response.js";
+import {
+  stripeLinkStatusResponseSchema,
+  type StripeLinkStatusResponse,
+} from "../models/stripe-link-status-response.js";
 import type { Servers } from "../servers.js";
 
 export class Wallets {
@@ -24,7 +27,7 @@ export class Wallets {
   }
 
   /**
-   * get_stripe_link_status_stripe_link_get
+   * Get Stripe Link Status
    *
    * @remarks
    * The project's active Stripe Link wallet connection, if any.
@@ -44,7 +47,7 @@ export class Wallets {
    */
   getStripeLinkStatusStripeLinkGet(
     options?: RequestOptions,
-  ): ApiPromise<StripeLinkResponse, Wallets.GetStripeLinkStatusStripeLinkGetError> {
+  ): ApiPromise<StripeLinkStatusResponse, Wallets.GetStripeLinkStatusStripeLinkGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -56,7 +59,7 @@ export class Wallets {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: stripeLinkResponseSchema },
+        success: { kind: "json", schema: stripeLinkStatusResponseSchema },
         errorFactory: Wallets.GetStripeLinkStatusStripeLinkGetError,
       },
       options,
@@ -64,7 +67,7 @@ export class Wallets {
   }
 
   /**
-   * list_agentcard_wallets_agentcard_wallets_get
+   * List Agentcard Wallets
    *
    * @remarks
    * The project's active AgentCard wallets, newest first.

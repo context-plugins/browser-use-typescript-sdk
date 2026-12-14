@@ -1,27 +1,22 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { maxCostUsdInternalSchema, maxCostUsdSchema, type MaxCostUsd } from "./unions/max-cost-usd.js";
+import type { Schema } from "../core/validation/schema.js";
+import { maxcostusdInternalSchema, maxcostusdSchema, type Maxcostusd } from "./unions/maxcostusd.js";
 
 /** Set the maximum spend for the active run in a session. */
 export type SessionCostCapRequest = {
-  maxCostUsd: MaxCostUsd;
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
+  maxCostUsd: Maxcostusd;
 };
 
 const sessionCostCapRequestProperties: s.Shape<SessionCostCapRequest> = {
-  maxCostUsd: maxCostUsdInternalSchema,
+  maxCostUsd: maxcostusdInternalSchema,
 };
 
 export const sessionCostCapRequestInternalSchema: Schema<SessionCostCapRequest> =
-  s.object<SessionCostCapRequest>(sessionCostCapRequestProperties, { additionalProperties: s.json() });
+  s.object<SessionCostCapRequest>(sessionCostCapRequestProperties);
 
 export const sessionCostCapRequestSchema: Schema<SessionCostCapRequest> = s.lazySchema(() =>
-  s.object<SessionCostCapRequest>(
-    {
-      ...sessionCostCapRequestProperties,
-      maxCostUsd: maxCostUsdSchema,
-    },
-    { additionalProperties: s.json() },
-  ),
+  s.object<SessionCostCapRequest>({
+    ...sessionCostCapRequestProperties,
+    maxCostUsd: maxcostusdSchema,
+  }),
 );

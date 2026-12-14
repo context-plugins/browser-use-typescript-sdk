@@ -8,17 +8,17 @@ Accessor: `client.wallets` · Source: `src/resources/wallets.ts` · 2 operations
 
 ### getStripeLinkStatusStripeLinkGet
 
-- **Signature**: `getStripeLinkStatusStripeLinkGet(options?: RequestOptions): ApiPromise<StripeLinkResponse, Wallets.GetStripeLinkStatusStripeLinkGetError>`
+- **Signature**: `getStripeLinkStatusStripeLinkGet(options?: RequestOptions): ApiPromise<StripeLinkStatusResponse, Wallets.GetStripeLinkStatusStripeLinkGetError>`
 - **Wire**: `GET /stripe-link`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `StripeLinkResponse`
+- **Returns**: `StripeLinkStatusResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Wallets.GetStripeLinkStatusStripeLinkGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `StripeLinkResponse` | `stripeLinkResponseSchema` | `src/models/stripe-link-response.ts` |
+| `StripeLinkStatusResponse` | `stripeLinkStatusResponseSchema` | `src/models/stripe-link-status-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listAgentcardWalletsAgentcardWalletsGet

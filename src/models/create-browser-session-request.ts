@@ -1,19 +1,38 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { customProxyInternalSchema, customProxySchema, type CustomProxy } from "./custom-proxy.js";
-import { proxyCountryCodeSchema, type ProxyCountryCode } from "./proxy-country-code.js";
+import {
+  browserScreenHeightInternalSchema,
+  browserScreenHeightSchema,
+  type BrowserScreenHeight,
+} from "./unions/browser-screen-height.js";
+import {
+  browserScreenWidthInternalSchema,
+  browserScreenWidthSchema,
+  type BrowserScreenWidth,
+} from "./unions/browser-screen-width.js";
+import {
+  customProxyCreateBrowserSessionRequestInternalSchema,
+  customProxyCreateBrowserSessionRequestSchema,
+  type CustomProxyCreateBrowserSessionRequest,
+} from "./unions/custom-proxy-create-browser-session-request.js";
+import { metadataSchema, type Metadata } from "./unions/metadata.js";
+import { profileIdSchema, type ProfileId } from "./unions/profile-id.js";
+import {
+  proxyCountryCodeCreateBrowserSessionRequestSchema,
+  type ProxyCountryCodeCreateBrowserSessionRequest,
+} from "./unions/proxy-country-code-create-browser-session-request.js";
 
 /** Request model for creating a browser session. */
 export type CreateBrowserSessionRequest = {
   /** The ID of the profile to use for the session */
-  profileId?: string;
+  profileId?: ProfileId;
   /** Country code for proxy location. Defaults to US. Set to null to disable proxy. */
-  proxyCountryCode?: ProxyCountryCode;
+  proxyCountryCode?: ProxyCountryCodeCreateBrowserSessionRequest;
   /**
    * Labels for this browser. Up to 10 key-value pairs. Filterable on the browsers list and in the
    * dashboard history.
    */
-  metadata?: Record<string, string>;
+  metadata?: Metadata;
   /**
    * The timeout for the session in minutes. All users can use up to 240 minutes (4 hours). Browser
    * sessions are charged $0.02/hour.
@@ -22,9 +41,9 @@ export type CreateBrowserSessionRequest = {
    */
   timeout?: number;
   /** Custom screen width in pixels for the browser. */
-  browserScreenWidth?: number;
+  browserScreenWidth?: BrowserScreenWidth;
   /** Custom screen height in pixels for the browser. */
-  browserScreenHeight?: number;
+  browserScreenHeight?: BrowserScreenHeight;
   /**
    * Whether to allow the browser to be resized during the session (not recommended since it reduces
    * stealthiness).
@@ -47,7 +66,7 @@ export type CreateBrowserSessionRequest = {
    */
   solveCaptchas?: boolean;
   /** Custom proxy settings to use for the session. If not provided, our proxies will be used. */
-  customProxy?: CustomProxy;
+  customProxy?: CustomProxyCreateBrowserSessionRequest;
   /** If True, enables session recording. Defaults to False. @default false */
   enableRecording?: boolean;
   /** Up to 3 ready extensions from POST /api/v4/extensions to install before the browser starts. */
@@ -57,16 +76,16 @@ export type CreateBrowserSessionRequest = {
 };
 
 const createBrowserSessionRequestProperties: s.Shape<CreateBrowserSessionRequest> = {
-  profileId: s.optional(s.string()),
-  proxyCountryCode: s.optional(s.lazy(() => proxyCountryCodeSchema)),
-  metadata: s.optional(s.record(s.string(), s.string())),
+  profileId: s.optional(s.lazy(() => profileIdSchema)),
+  proxyCountryCode: s.optional(s.lazy(() => proxyCountryCodeCreateBrowserSessionRequestSchema)),
+  metadata: s.optional(s.lazy(() => metadataSchema)),
   timeout: s.defaulted(s.int(), 60),
-  browserScreenWidth: s.optional(s.int()),
-  browserScreenHeight: s.optional(s.int()),
+  browserScreenWidth: s.optional(s.lazy(() => browserScreenWidthInternalSchema)),
+  browserScreenHeight: s.optional(s.lazy(() => browserScreenHeightInternalSchema)),
   allowResizing: s.defaulted(s.boolean(), false),
   pdfRendererEnabled: s.defaulted(s.boolean(), true),
   solveCaptchas: s.defaulted(s.boolean(), true),
-  customProxy: s.optional(s.lazy(() => customProxyInternalSchema)),
+  customProxy: s.optional(s.lazy(() => customProxyCreateBrowserSessionRequestInternalSchema)),
   enableRecording: s.defaulted(s.boolean(), false),
   extensionIds: s.optional(s.array(s.string())),
 };
@@ -80,9 +99,9 @@ export const createBrowserSessionRequestSchema: Schema<CreateBrowserSessionReque
   s.object<CreateBrowserSessionRequest>(
     {
       ...createBrowserSessionRequestProperties,
-      browserScreenWidth: s.optional(s.int().check(s.gte(320), s.lte(6144))),
-      browserScreenHeight: s.optional(s.int().check(s.gte(320), s.lte(3456))),
-      customProxy: s.optional(s.lazy(() => customProxySchema)),
+      browserScreenWidth: s.optional(s.lazy(() => browserScreenWidthSchema)),
+      browserScreenHeight: s.optional(s.lazy(() => browserScreenHeightSchema)),
+      customProxy: s.optional(s.lazy(() => customProxyCreateBrowserSessionRequestSchema)),
       extensionIds: s.optional(s.array(s.string()).check(s.maxLength(3))),
     },
     { additionalProperties: s.json() },

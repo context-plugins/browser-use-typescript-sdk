@@ -1,10 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 
-/**
- * Error response when a profile is not found, Error response when there are insufficient credits,
- * Error response when a profile is not found
- */
+/** Error response when a profile is not found */
 export type ProfileNotFoundErrorError = {
   /** @default "Profile not found" */
   detail?: string;

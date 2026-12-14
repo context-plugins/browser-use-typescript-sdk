@@ -21,6 +21,11 @@ export {
   type ApiKeySpendLimitError,
 } from "./models/api-key-spend-limit-error.js";
 export {
+  apiKeySpendLimitErrorErrorSchema,
+  type ApiKeySpendLimitErrorError,
+} from "./models/api-key-spend-limit-error-error.js";
+export { agentSessionIdSchema, type AgentSessionId } from "./models/unions/agent-session-id.js";
+export {
   agentCardWalletListResponseSchema,
   type AgentCardWalletListResponse,
 } from "./models/agent-card-wallet-list-response.js";
@@ -28,7 +33,23 @@ export {
   agentCardWalletSummarySchema,
   type AgentCardWalletSummary,
 } from "./models/agent-card-wallet-summary.js";
+export { agentcardwalletidSchema, type Agentcardwalletid } from "./models/unions/agentcardwalletid.js";
+export {
+  agenticautofillgrantidSchema,
+  type Agenticautofillgrantid,
+} from "./models/unions/agenticautofillgrantid.js";
+export {
+  agentsessionidListBrowserSessionsBrowsersGetSchema,
+  type AgentsessionidListBrowserSessionsBrowsersGet,
+} from "./models/unions/agentsessionid-list-browser-sessions-browsers-get.js";
+export { allowresizingSchema, type Allowresizing } from "./models/unions/allowresizing.js";
+export { attachedfileidsSchema, type Attachedfileids } from "./models/unions/attachedfileids.js";
 export { authorizeResponseSchema, type AuthorizeResponse } from "./models/authorize-response.js";
+export {
+  browserScreenHeightSchema,
+  type BrowserScreenHeight,
+} from "./models/unions/browser-screen-height.js";
+export { browserScreenWidthSchema, type BrowserScreenWidth } from "./models/unions/browser-screen-width.js";
 export { browserDownloadFileSchema, type BrowserDownloadFile } from "./models/browser-download-file.js";
 export {
   browserDownloadListResponseSchema,
@@ -44,76 +65,65 @@ export {
   type BrowserSessionListResponse,
 } from "./models/browser-session-list-response.js";
 export { BrowserSessionStatus, browserSessionStatusSchema } from "./models/browser-session-status.js";
-export { BrowserSessionStatus2, browserSessionStatus2Schema } from "./models/browser-session-status2.js";
+export {
+  BrowserSessionStatusVariantZmmawc,
+  browserSessionStatusVariantZmmawcSchema,
+} from "./models/browser-session-status-variant-zmmawc.js";
 export {
   BrowserSessionUpdateAction,
   browserSessionUpdateActionSchema,
 } from "./models/browser-session-update-action.js";
 export { browserSessionViewSchema, type BrowserSessionView } from "./models/browser-session-view.js";
-export { browserSettingsSchema, type BrowserSettings } from "./models/browser-settings.js";
-export { browsers402ErrorSchema, type Browsers402Error } from "./models/browsers402-error.js";
-export {
-  browsers402ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers402ErrorCreateBrowserSessionBrowsersPost,
-} from "./models/browsers402-error-create-browser-session-browsers-post.js";
-export { browsers403ErrorSchema, type Browsers403Error } from "./models/browsers403-error.js";
-export {
-  browsers403ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers403ErrorCreateBrowserSessionBrowsersPost,
-} from "./models/browsers403-error-create-browser-session-browsers-post.js";
-export { browsers404ErrorSchema, type Browsers404Error } from "./models/browsers404-error.js";
-export { browsers404ErrorModelSchema, type Browsers404ErrorModel } from "./models/browsers404-error-model.js";
-export { browsers429ErrorSchema, type Browsers429Error } from "./models/browsers429-error.js";
-export {
-  browsers429ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers429ErrorCreateBrowserSessionBrowsersPost,
-} from "./models/browsers429-error-create-browser-session-browsers-post.js";
-export {
-  browsersDownloads404ErrorSchema,
-  type BrowsersDownloads404Error,
-} from "./models/browsers-downloads404-error.js";
-export {
-  browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetSchema,
-  type BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet,
-} from "./models/browsers-downloads404-error-list-browser-session-downloads-browsers-session-id-downloads-get.js";
-export {
-  browsersDownloadsResponseSchema,
-  type BrowsersDownloadsResponse,
-} from "./models/browsers-downloads-response.js";
-export { browsersResponseSchema, type BrowsersResponse } from "./models/browsers-response.js";
-export {
-  browsersResponseWithIdSchema,
-  type BrowsersResponseWithId,
-} from "./models/browsers-response-with-id.js";
-export {
-  browsersResponseCreateBrowserSessionBrowsersPostSchema,
-  type BrowsersResponseCreateBrowserSessionBrowsersPost,
-} from "./models/browsers-response-create-browser-session-browsers-post.js";
+export { browserSettingsSchema, type BrowserSettings } from "./models/unions/browser-settings.js";
+export { cdpUrlSchema, type CdpUrl } from "./models/unions/cdp-url.js";
 export {
   connectionStatusResponseSchema,
   type ConnectionStatusResponse,
 } from "./models/connection-status-response.js";
+export { connectionidSchema, type Connectionid } from "./models/unions/connectionid.js";
 export { Contentdisposition, contentdispositionSchema } from "./models/contentdisposition.js";
+export {
+  contentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGetSchema,
+  type ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet,
+} from "./models/unions/contentdisposition-list-workspace-files-workspaces-workspace-id-files-get.js";
+export { contextSchema, type Context } from "./models/unions/context.js";
+export { cookieDomainsSchema, type CookieDomains } from "./models/unions/cookie-domains.js";
 export {
   createBrowserSessionRequestSchema,
   type CreateBrowserSessionRequest,
 } from "./models/create-browser-session-request.js";
-export { customProxySchema, type CustomProxy } from "./models/custom-proxy.js";
-export { customProxy1Schema, type CustomProxy1 } from "./models/custom-proxy1.js";
-export { detailSchema, type Detail } from "./models/detail.js";
+export { cursorSchema, type Cursor } from "./models/unions/cursor.js";
 export {
-  detailApiKeySpendLimitErrorSchema,
-  type DetailApiKeySpendLimitError,
-} from "./models/unions/detail-api-key-spend-limit-error.js";
+  customProxyCreateBrowserSessionRequestSchema,
+  type CustomProxyCreateBrowserSessionRequest,
+} from "./models/unions/custom-proxy-create-browser-session-request.js";
+export { customProxySchema, type CustomProxy } from "./models/custom-proxy.js";
+export {
+  customProxyRunBrowserSettingsSchema,
+  type CustomProxyRunBrowserSettings,
+} from "./models/unions/custom-proxy-run-browser-settings.js";
+export { detailSchema, type Detail } from "./models/unions/detail.js";
 export { disconnectResponseSchema, type DisconnectResponse } from "./models/disconnect-response.js";
+export { errorSchema, type Error } from "./models/unions/error.js";
 export { extensionListResponseSchema, type ExtensionListResponse } from "./models/extension-list-response.js";
 export { extensionViewSchema, type ExtensionView } from "./models/extension-view.js";
+export { filterbySchema, type Filterby } from "./models/unions/filterby.js";
+export { finishedAtSchema, type FinishedAt } from "./models/unions/finished-at.js";
 export { httpValidationErrorSchema, type HttpValidationError } from "./models/http-validation-error.js";
 export {
   httpValidationErrorErrorSchema,
   type HttpValidationErrorError,
 } from "./models/http-validation-error-error.js";
+export { iconUrlSchema, type IconUrl } from "./models/unions/icon-url.js";
 export { inlineSecretSourceSchema, type InlineSecretSource } from "./models/inline-secret-source.js";
+export {
+  insufficientCreditsErrorSchema,
+  type InsufficientCreditsError,
+} from "./models/insufficient-credits-error.js";
+export {
+  insufficientCreditsErrorErrorSchema,
+  type InsufficientCreditsErrorError,
+} from "./models/insufficient-credits-error-error.js";
 export {
   integrationCategoryResponseSchema,
   type IntegrationCategoryResponse,
@@ -123,33 +133,55 @@ export {
   type IntegrationListResponse,
 } from "./models/integration-list-response.js";
 export { integrationResponseSchema, type IntegrationResponse } from "./models/integration-response.js";
+export { judgeSchema, type Judge } from "./models/unions/judge.js";
+export { judgementSchema, type Judgement } from "./models/unions/judgement.js";
+export { keepaliveSchema, type Keepalive } from "./models/unions/keepalive.js";
+export { lastUsedAtSchema, type LastUsedAt } from "./models/unions/last-used-at.js";
+export { limitSchema, type Limit } from "./models/unions/limit.js";
+export { linkemailSchema, type Linkemail } from "./models/unions/linkemail.js";
+export { liveUrlSchema, type LiveUrl } from "./models/unions/live-url.js";
+export { locationSchema, type Location } from "./models/unions/location.js";
+export { maxcostusdSchema, type Maxcostusd } from "./models/unions/maxcostusd.js";
+export { metadataSchema, type Metadata } from "./models/unions/metadata.js";
 export {
-  integrationsAuthorizeResponseSchema,
-  type IntegrationsAuthorizeResponse,
-} from "./models/integrations-authorize-response.js";
-export {
-  integrationsCategoriesResponseSchema,
-  type IntegrationsCategoriesResponse,
-} from "./models/integrations-categories-response.js";
-export { integrationsResponseSchema, type IntegrationsResponse } from "./models/integrations-response.js";
-export {
-  integrationsResponseDisconnectIntegrationIntegrationsProviderDeleteSchema,
-  type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete,
-} from "./models/integrations-response-disconnect-integration-integrations-provider-delete.js";
-export {
-  integrationsStatusResponseSchema,
-  type IntegrationsStatusResponse,
-} from "./models/integrations-status-response.js";
-export { judgeSchema, type Judge } from "./models/judge.js";
-export { locSchema, type Loc } from "./models/unions/loc.js";
-export { maxCostUsdSchema, type MaxCostUsd } from "./models/unions/max-cost-usd.js";
+  metadataListBrowserSessionsBrowsersGetSchema,
+  type MetadataListBrowserSessionsBrowsersGet,
+} from "./models/unions/metadata-list-browser-sessions-browsers-get.js";
 export { Mode, modeSchema } from "./models/mode.js";
-export { Mode1, mode1Schema } from "./models/mode1.js";
+export {
+  ModeBrowserUsePublicApiV4WalletsApi,
+  modeBrowserUsePublicApiV4WalletsApiSchema,
+} from "./models/mode-browser-use-public-api-v4-wallets-api.js";
+export {
+  modeStripeLinkStatusResponseSchema,
+  type ModeStripeLinkStatusResponse,
+} from "./models/unions/mode-stripe-link-status-response.js";
 export { Model, modelSchema } from "./models/model.js";
+export { modelparamsSchema, type Modelparams } from "./models/unions/modelparams.js";
+export {
+  modelparamsRunCreateRequestSchema,
+  type ModelparamsRunCreateRequest,
+} from "./models/unions/modelparams-run-create-request.js";
+export { nameSchema, type Name } from "./models/unions/name.js";
+export { nextafterSchema, type Nextafter } from "./models/unions/nextafter.js";
+export { nextcursorSchema, type Nextcursor } from "./models/unions/nextcursor.js";
 export {
   onePasswordSecretSourceSchema,
   type OnePasswordSecretSource,
 } from "./models/one-password-secret-source.js";
+export {
+  opvaultalloweddomainsSchema,
+  type Opvaultalloweddomains,
+} from "./models/unions/opvaultalloweddomains.js";
+export { opvaultidSchema, type Opvaultid } from "./models/unions/opvaultid.js";
+export { outputSchema, type Output } from "./models/unions/output.js";
+export { outputschemaSchema, type Outputschema } from "./models/unions/outputschema.js";
+export {
+  outputschemaRunCreateRequestSchema,
+  type OutputschemaRunCreateRequest,
+} from "./models/unions/outputschema-run-create-request.js";
+export { passwordSchema, type Password } from "./models/unions/password.js";
+export { profileIdSchema, type ProfileId } from "./models/unions/profile-id.js";
 export { profileCreateRequestSchema, type ProfileCreateRequest } from "./models/profile-create-request.js";
 export { profileListResponseSchema, type ProfileListResponse } from "./models/profile-list-response.js";
 export { profileNotFoundErrorSchema, type ProfileNotFoundError } from "./models/profile-not-found-error.js";
@@ -159,26 +191,31 @@ export {
 } from "./models/profile-not-found-error-error.js";
 export { profileUpdateRequestSchema, type ProfileUpdateRequest } from "./models/profile-update-request.js";
 export { profileViewSchema, type ProfileView } from "./models/profile-view.js";
-export { profiles402ErrorSchema, type Profiles402Error } from "./models/profiles402-error.js";
+export { profileidModelSchema, type ProfileidModel } from "./models/unions/profileid-model.js";
 export {
-  profiles402ErrorCreateProfileProfilesPostSchema,
-  type Profiles402ErrorCreateProfileProfilesPost,
-} from "./models/profiles402-error-create-profile-profiles-post.js";
-export { profiles404ErrorSchema, type Profiles404Error } from "./models/profiles404-error.js";
-export { profiles404ErrorModelSchema, type Profiles404ErrorModel } from "./models/profiles404-error-model.js";
-export { profilesResponseSchema, type ProfilesResponse } from "./models/profiles-response.js";
-export {
-  profilesResponseWithIdSchema,
-  type ProfilesResponseWithId,
-} from "./models/profiles-response-with-id.js";
+  proxyCountryCodeCreateBrowserSessionRequestSchema,
+  type ProxyCountryCodeCreateBrowserSessionRequest,
+} from "./models/unions/proxy-country-code-create-browser-session-request.js";
 export { ProxyCountryCode, proxyCountryCodeSchema } from "./models/proxy-country-code.js";
+export {
+  proxyCountryCodeRunBrowserSettingsSchema,
+  type ProxyCountryCodeRunBrowserSettings,
+} from "./models/unions/proxy-country-code-run-browser-settings.js";
+export { querySchema, type Query } from "./models/unions/query.js";
 export { queueListResponseSchema, type QueueListResponse } from "./models/queue-list-response.js";
 export { queueMessageRequestSchema, type QueueMessageRequest } from "./models/queue-message-request.js";
 export { queuedMessageSchema, type QueuedMessage } from "./models/queued-message.js";
+export { recordModelSchema, type RecordModel } from "./models/unions/record-model.js";
+export { recordingUrlSchema, type RecordingUrl } from "./models/unions/recording-url.js";
+export {
+  recordingUrlBrowserSessionItemViewSchema,
+  type RecordingUrlBrowserSessionItemView,
+} from "./models/unions/recording-url-browser-session-item-view.js";
 export {
   responseGetSessionShareSessionsSessionIdShareGetSchema,
   type ResponseGetSessionShareSessionsSessionIdShareGet,
-} from "./models/response-get-session-share-sessions-session-id-share-get.js";
+} from "./models/unions/response-get-session-share-sessions-session-id-share-get.js";
+export { resultSchema, type Result } from "./models/unions/result.js";
 export { runAttachmentSchema, type RunAttachment } from "./models/run-attachment.js";
 export {
   runAttachmentsResponseSchema,
@@ -193,13 +230,12 @@ export { runJudgeSettingsSchema, type RunJudgeSettings } from "./models/run-judg
 export { runListResponseSchema, type RunListResponse } from "./models/run-list-response.js";
 export { runStatusResponseSchema, type RunStatusResponse } from "./models/run-status-response.js";
 export { runSummarySchema, type RunSummary } from "./models/run-summary.js";
-export { runs402ErrorSchema, type Runs402Error } from "./models/runs402-error.js";
-export {
-  runs402ErrorCreateRunRunsPostSchema,
-  type Runs402ErrorCreateRunRunsPost,
-} from "./models/runs402-error-create-run-runs-post.js";
-export { runsStatusResponseSchema, type RunsStatusResponse } from "./models/runs-status-response.js";
+export { runidSchema, type Runid } from "./models/unions/runid.js";
+export { screenheightSchema, type Screenheight } from "./models/unions/screenheight.js";
+export { screenwidthSchema, type Screenwidth } from "./models/unions/screenwidth.js";
+export { searchSchema, type Search } from "./models/unions/search.js";
 export { secretBindingSchema, type SecretBinding } from "./models/secret-binding.js";
+export { secretbindingsSchema, type Secretbindings } from "./models/unions/secretbindings.js";
 export {
   sessionCostCapRequestSchema,
   type SessionCostCapRequest,
@@ -212,6 +248,10 @@ export { sessionCostResponseSchema, type SessionCostResponse } from "./models/se
 export { sessionInfoSchema, type SessionInfo } from "./models/session-info.js";
 export { sessionListResponseSchema, type SessionListResponse } from "./models/session-list-response.js";
 export { sessionNotFoundErrorSchema, type SessionNotFoundError } from "./models/session-not-found-error.js";
+export {
+  sessionNotFoundErrorErrorSchema,
+  type SessionNotFoundErrorError,
+} from "./models/session-not-found-error-error.js";
 export { sessionShareInfoSchema, type SessionShareInfo } from "./models/session-share-info.js";
 export {
   sessionShareUpdateRequestSchema,
@@ -221,30 +261,30 @@ export {
   sessionTimeoutLimitExceededErrorSchema,
   type SessionTimeoutLimitExceededError,
 } from "./models/session-timeout-limit-exceeded-error.js";
+export {
+  sessionTimeoutLimitExceededErrorErrorSchema,
+  type SessionTimeoutLimitExceededErrorError,
+} from "./models/session-timeout-limit-exceeded-error-error.js";
 export { sessionUpdateRequestSchema, type SessionUpdateRequest } from "./models/session-update-request.js";
-export { sessionsCostResponseSchema, type SessionsCostResponse } from "./models/sessions-cost-response.js";
-export { sessionsQueue402ErrorSchema, type SessionsQueue402Error } from "./models/sessions-queue402-error.js";
-export {
-  sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePostSchema,
-  type SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost,
-} from "./models/sessions-queue402-error-queue-session-message-sessions-session-id-queue-post.js";
-export { sessionsQueueResponseSchema, type SessionsQueueResponse } from "./models/sessions-queue-response.js";
-export { sessionsResponseSchema, type SessionsResponse } from "./models/sessions-response.js";
-export {
-  sessionsResponseWithSessionIdSchema,
-  type SessionsResponseWithSessionId,
-} from "./models/sessions-response-with-session-id.js";
-export { sessionsShareResponseSchema, type SessionsShareResponse } from "./models/sessions-share-response.js";
+export { sessionidSchema, type Sessionid } from "./models/unions/sessionid.js";
 export { sourceSchema, type Source } from "./models/unions/source.js";
 export { Status, statusSchema } from "./models/status.js";
-export { Status1, status1Schema } from "./models/status1.js";
-export { Status3, status3Schema } from "./models/status3.js";
+export {
+  StatusBrowserUsePublicApiV4SessionsApi,
+  statusBrowserUsePublicApiV4SessionsApiSchema,
+} from "./models/status-browser-use-public-api-v4-sessions-api.js";
+export { StatusRunAttachment, statusRunAttachmentSchema } from "./models/status-run-attachment.js";
+export { StatusSessionInfo, statusSessionInfoSchema } from "./models/status-session-info.js";
 export { steeringCutoffSchema, type SteeringCutoff } from "./models/steering-cutoff.js";
-export { stripeLinkResponseSchema, type StripeLinkResponse } from "./models/stripe-link-response.js";
 export {
   stripeLinkStatusResponseSchema,
   type StripeLinkStatusResponse,
 } from "./models/stripe-link-status-response.js";
+export {
+  stripelinkconnectionidSchema,
+  type Stripelinkconnectionid,
+} from "./models/unions/stripelinkconnectionid.js";
+export { titleSchema, type Title } from "./models/unions/title.js";
 export {
   tooManyConcurrentActiveSessionsErrorSchema,
   type TooManyConcurrentActiveSessionsError,
@@ -257,12 +297,16 @@ export {
   updateBrowserSessionRequestSchema,
   type UpdateBrowserSessionRequest,
 } from "./models/update-browser-session-request.js";
+export { urlSchema, type Url } from "./models/unions/url.js";
+export { userIdSchema, type UserId } from "./models/unions/user-id.js";
+export { usernameSchema, type Username } from "./models/unions/username.js";
 export { validationErrorSchema, type ValidationError } from "./models/validation-error.js";
 export { validationErrorErrorSchema, type ValidationErrorError } from "./models/validation-error-error.js";
 export {
   workspaceCreateRequestSchema,
   type WorkspaceCreateRequest,
 } from "./models/workspace-create-request.js";
+export { workspaceFileInfoSchema, type WorkspaceFileInfo } from "./models/workspace-file-info.js";
 export {
   workspaceFileListResponseSchema,
   type WorkspaceFileListResponse,
@@ -289,6 +333,11 @@ export {
   workspaceUpdateRequestSchema,
   type WorkspaceUpdateRequest,
 } from "./models/workspace-update-request.js";
+export { workspaceidSchema, type Workspaceid } from "./models/unions/workspaceid.js";
+export {
+  xv4QueueDeduplicateSchema,
+  type XV4QueueDeduplicate,
+} from "./models/unions/xv4-queue-deduplicate.js";
 
 export {
   CoreError as BrowserUseError,

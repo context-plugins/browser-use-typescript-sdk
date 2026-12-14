@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
+import type { Schema } from "../core/validation/schema.js";
 import { sourceInternalSchema, sourceSchema, type Source } from "./unions/source.js";
 
 /**
@@ -21,8 +21,6 @@ export type SecretBinding = {
    * hostnames only — no scheme, port, path, or wildcard.
    */
   allowedDomains: string[];
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
 };
 
 const secretBindingProperties: s.Shape<SecretBinding> = {
@@ -31,18 +29,13 @@ const secretBindingProperties: s.Shape<SecretBinding> = {
   allowedDomains: s.array(s.string()),
 };
 
-export const secretBindingInternalSchema: Schema<SecretBinding> = s.object<SecretBinding>(
-  secretBindingProperties,
-  { additionalProperties: s.json() },
-);
+export const secretBindingInternalSchema: Schema<SecretBinding> =
+  s.object<SecretBinding>(secretBindingProperties);
 
 export const secretBindingSchema: Schema<SecretBinding> = s.lazySchema(() =>
-  s.object<SecretBinding>(
-    {
-      ...secretBindingProperties,
-      source: sourceSchema,
-      allowedDomains: s.array(s.string()).check(s.minLength(1), s.maxLength(20)),
-    },
-    { additionalProperties: s.json() },
-  ),
+  s.object<SecretBinding>({
+    ...secretBindingProperties,
+    source: sourceSchema,
+    allowedDomains: s.array(s.string()).check(s.minLength(1), s.maxLength(20)),
+  }),
 );

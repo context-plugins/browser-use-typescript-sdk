@@ -6,6 +6,10 @@ import type { RawClient } from "../core/raw-client.js";
 import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
+import {
+  apiKeySpendLimitErrorSchema,
+  type ApiKeySpendLimitError,
+} from "../models/api-key-spend-limit-error.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
 import {
   runAttachmentsResponseSchema,
@@ -15,12 +19,10 @@ import { runCreateRequestInternalSchema, type RunCreateRequest } from "../models
 import { runCreateResponseSchema, type RunCreateResponse } from "../models/run-create-response.js";
 import { runEventsResponseSchema, type RunEventsResponse } from "../models/run-events-response.js";
 import { runListResponseSchema, type RunListResponse } from "../models/run-list-response.js";
+import { runStatusResponseSchema, type RunStatusResponse } from "../models/run-status-response.js";
 import { runSummarySchema, type RunSummary } from "../models/run-summary.js";
-import { runsStatusResponseSchema, type RunsStatusResponse } from "../models/runs-status-response.js";
-import {
-  runs402ErrorCreateRunRunsPostSchema,
-  type Runs402ErrorCreateRunRunsPost,
-} from "../models/runs402-error-create-run-runs-post.js";
+import { cursorSchema, type Cursor } from "../models/unions/cursor.js";
+import { sessionidSchema, type Sessionid } from "../models/unions/sessionid.js";
 import type { Servers } from "../servers.js";
 
 export class Runs {
@@ -35,7 +37,7 @@ export class Runs {
   }
 
   /**
-   * cancel_run_runs__run_id__cancel_post
+   * Cancel Run
    *
    * @remarks
    * Cancel an in-flight run.
@@ -80,7 +82,7 @@ export class Runs {
   }
 
   /**
-   * create_run_runs_post
+   * Create Run
    *
    * @returns Successful Response
    *
@@ -114,7 +116,7 @@ export class Runs {
   }
 
   /**
-   * get_run_events_runs__run_id__events_get
+   * Get Run Events
    *
    * @remarks
    * Paginated event read. `after` is the event id cursor — clients doing periodic polls pass back
@@ -156,7 +158,7 @@ export class Runs {
   }
 
   /**
-   * get_run_runs__run_id__get
+   * Get Run
    *
    * @returns Successful Response
    *
@@ -190,7 +192,7 @@ export class Runs {
   }
 
   /**
-   * get_run_status_runs__run_id__status_get
+   * Get Run Status
    *
    * @remarks
    * Minimal status poll (see RunStatusResponse). POLL rate bucket: selects ONLY the status/project
@@ -209,7 +211,7 @@ export class Runs {
   getRunStatusRunsRunIdStatusGet(
     request: Runs.GetRunStatusRunsRunIdStatusGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<RunsStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError> {
+  ): ApiPromise<RunStatusResponse, Runs.GetRunStatusRunsRunIdStatusGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -221,7 +223,7 @@ export class Runs {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: runsStatusResponseSchema },
+        success: { kind: "json", schema: runStatusResponseSchema },
         errorFactory: Runs.GetRunStatusRunsRunIdStatusGetError,
       },
       options,
@@ -229,7 +231,7 @@ export class Runs {
   }
 
   /**
-   * list_run_attachments_runs__run_id__attachments_get
+   * List Run Attachments
    *
    * @remarks
    * The upload files attached to a run, for rendering attachment chips. Ordered to match the run's
@@ -267,7 +269,7 @@ export class Runs {
   }
 
   /**
-   * list_runs_runs_get
+   * List Runs
    *
    * @returns Successful Response
    *
@@ -290,8 +292,8 @@ export class Runs {
         pathParams: [],
         query: [
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
-          { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
-          { name: "sessionId", value: request.sessionId, schema: s.optional(s.string()) },
+          { name: "cursor", value: request.cursor, schema: s.optional(s.lazy(() => cursorSchema)) },
+          { name: "sessionId", value: request.sessionId, schema: s.optional(s.lazy(() => sessionidSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -335,7 +337,7 @@ export namespace Runs {
   export class CreateRunRunsPostError extends ApiError {
     declare readonly payload:
       | Declared<"error400", undefined>
-      | Declared<"runs402ErrorCreateRunRunsPost", Runs402ErrorCreateRunRunsPost>
+      | Declared<"apiKeySpendLimitError", ApiKeySpendLimitError>
       | Declared<"error403", undefined>
       | Declared<"error404", undefined>
       | Declared<"error409", undefined>
@@ -347,8 +349,8 @@ export namespace Runs {
       { on: 400, kind: "error400", decode: { kind: "empty" } },
       {
         on: 402,
-        kind: "runs402ErrorCreateRunRunsPost",
-        decode: { kind: "json", schema: runs402ErrorCreateRunRunsPostSchema },
+        kind: "apiKeySpendLimitError",
+        decode: { kind: "json", schema: apiKeySpendLimitErrorSchema },
       },
       { on: 403, kind: "error403", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },
@@ -440,8 +442,8 @@ export namespace Runs {
     /** @default 50 */
     limit?: number;
     /** Keyset cursor from a prior response. */
-    cursor?: string;
-    sessionId?: string;
+    cursor?: Cursor;
+    sessionId?: Sessionid;
   };
 
   export class ListRunsRunsGetError extends ApiError {

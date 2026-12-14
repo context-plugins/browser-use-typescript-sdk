@@ -1,23 +1,52 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { modelSchema, type Model } from "./model.js";
+import type { Schema } from "../core/validation/schema.js";
+import { Model, modelSchema } from "./model.js";
+import { agentcardwalletidSchema, type Agentcardwalletid } from "./unions/agentcardwalletid.js";
 import {
-  runBrowserSettingsInternalSchema,
-  runBrowserSettingsSchema,
-  type RunBrowserSettings,
-} from "./run-browser-settings.js";
+  agenticautofillgrantidSchema,
+  type Agenticautofillgrantid,
+} from "./unions/agenticautofillgrantid.js";
+import { attachedfileidsSchema, type Attachedfileids } from "./unions/attachedfileids.js";
 import {
-  runJudgeSettingsInternalSchema,
-  runJudgeSettingsSchema,
-  type RunJudgeSettings,
-} from "./run-judge-settings.js";
-import { secretBindingInternalSchema, secretBindingSchema, type SecretBinding } from "./secret-binding.js";
-import { maxCostUsdInternalSchema, maxCostUsdSchema, type MaxCostUsd } from "./unions/max-cost-usd.js";
+  browserSettingsInternalSchema,
+  browserSettingsSchema,
+  type BrowserSettings,
+} from "./unions/browser-settings.js";
+import { judgeInternalSchema, judgeSchema, type Judge } from "./unions/judge.js";
+import { keepaliveInternalSchema, keepaliveSchema, type Keepalive } from "./unions/keepalive.js";
+import { maxcostusdInternalSchema, maxcostusdSchema, type Maxcostusd } from "./unions/maxcostusd.js";
+import {
+  modelparamsRunCreateRequestSchema,
+  type ModelparamsRunCreateRequest,
+} from "./unions/modelparams-run-create-request.js";
+import { opvaultalloweddomainsSchema, type Opvaultalloweddomains } from "./unions/opvaultalloweddomains.js";
+import { opvaultidInternalSchema, opvaultidSchema, type Opvaultid } from "./unions/opvaultid.js";
+import {
+  outputschemaRunCreateRequestSchema,
+  type OutputschemaRunCreateRequest,
+} from "./unions/outputschema-run-create-request.js";
+import {
+  secretbindingsInternalSchema,
+  secretbindingsSchema,
+  type Secretbindings,
+} from "./unions/secretbindings.js";
+import { sessionidSchema, type Sessionid } from "./unions/sessionid.js";
+import {
+  stripelinkconnectionidSchema,
+  type Stripelinkconnectionid,
+} from "./unions/stripelinkconnectionid.js";
+import { workspaceidSchema, type Workspaceid } from "./unions/workspaceid.js";
 
 export type RunCreateRequest = {
   task: string;
   /** Optional JSON Schema for the final output (API runs only). */
-  outputSchema?: Record<string, unknown>;
+  outputSchema?: OutputschemaRunCreateRequest;
+  /**
+   * bu-ultrafast and bu-fast are early-access ultrafast presets; they take no modelParams and are
+   * rejected for projects without access.
+   *
+   * @default Model.Gpt6Luna
+   */
   model?: Model;
   /**
    * Optional provider-native request parameters for the selected model, written with the provider's
@@ -28,17 +57,17 @@ export type RunCreateRequest = {
    * model's default parameters (gpt-6-luna defaults to {"reasoning": {"effort": "high"}}); passing
    * {} opts out of that default and leaves the provider's own defaults in place.
    */
-  modelParams?: Record<string, unknown>;
-  sessionId?: string;
-  workspaceId?: string;
-  browserSettings?: RunBrowserSettings;
+  modelParams?: ModelparamsRunCreateRequest;
+  sessionId?: Sessionid;
+  workspaceId?: Workspaceid;
+  browserSettings?: BrowserSettings;
   /**
    * Seconds the session's browser stays open after its last run, so a follow-up run reuses the same
    * page, never past the browser's 4 h lifetime. Default 120. Follow-up runs inherit the session's
    * value; send a new value to change it or null to restore the default. Kept time is billed as
    * browser time. Ignored (always 120) for free-tier and Zero Data Retention projects.
    */
-  keepAlive?: number;
+  keepAlive?: Keepalive;
   /**
    * If true, provisions a persistent temporary email inbox (via AgentMail) for the run workspace.
    * The agent receives the email address in its context and can send, receive, read, and reply to
@@ -47,73 +76,65 @@ export type RunCreateRequest = {
    * @default false
    */
   agentmail?: boolean;
-  agentcardWalletId?: string;
-  stripeLinkConnectionId?: string;
-  agenticAutofillGrantId?: string;
-  attachedFileIds?: string[];
+  agentcardWalletId?: Agentcardwalletid;
+  stripeLinkConnectionId?: Stripelinkconnectionid;
+  agenticAutofillGrantId?: Agenticautofillgrantid;
+  attachedFileIds?: Attachedfileids;
   /**
    * Credentials this run may use without ever seeing them. The agent can ask the server to type a
    * binding by alias on one of its allowed domains; it cannot read the value. Bindings are not
    * persisted past the run.
    */
-  secretBindings?: SecretBinding[];
+  secretBindings?: Secretbindings;
   /**
    * A 1Password vault id whose items become typed secrets for this run. The project's connected
    * 1Password integration is resolved server-side; no per-item ids are needed.
    */
-  opVaultId?: string;
+  opVaultId?: Opvaultid;
   /**
    * Hosts every credential from opVaultId may be typed into, e.g. ["amazon.com"]. Omit to derive
    * each item's hosts from its own 1Password website entries; items with no website are then
    * skipped and reported in skippedVaultItems. A host covers its subdomains, so 1Password's
    * ExactDomain autofill setting is not honored either way.
    */
-  opVaultAllowedDomains?: string[];
-  judge?: RunJudgeSettings;
-  maxCostUsd?: MaxCostUsd;
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
+  opVaultAllowedDomains?: Opvaultalloweddomains;
+  judge?: Judge;
+  maxCostUsd?: Maxcostusd;
 };
 
 const runCreateRequestProperties: s.Shape<RunCreateRequest> = {
   task: s.string(),
-  outputSchema: s.optional(s.record(s.string(), s.unknown())),
-  model: s.optional(s.lazy(() => modelSchema)),
-  modelParams: s.optional(s.record(s.string(), s.unknown())),
-  sessionId: s.optional(s.string()),
-  workspaceId: s.optional(s.string()),
-  browserSettings: s.optional(s.lazy(() => runBrowserSettingsInternalSchema)),
-  keepAlive: s.optional(s.int()),
+  outputSchema: s.optional(s.lazy(() => outputschemaRunCreateRequestSchema)),
+  model: s.defaulted(modelSchema, Model.Gpt6Luna),
+  modelParams: s.optional(s.lazy(() => modelparamsRunCreateRequestSchema)),
+  sessionId: s.optional(s.lazy(() => sessionidSchema)),
+  workspaceId: s.optional(s.lazy(() => workspaceidSchema)),
+  browserSettings: s.optional(s.lazy(() => browserSettingsInternalSchema)),
+  keepAlive: s.optional(s.lazy(() => keepaliveInternalSchema)),
   agentmail: s.defaulted(s.boolean(), false),
-  agentcardWalletId: s.optional(s.string()),
-  stripeLinkConnectionId: s.optional(s.string()),
-  agenticAutofillGrantId: s.optional(s.string()),
-  attachedFileIds: s.optional(s.array(s.string())),
-  secretBindings: s.optional(s.array(s.lazy(() => secretBindingInternalSchema))),
-  opVaultId: s.optional(s.string()),
-  opVaultAllowedDomains: s.optional(s.array(s.string())),
-  judge: s.optional(s.lazy(() => runJudgeSettingsInternalSchema)),
-  maxCostUsd: s.optional(s.lazy(() => maxCostUsdInternalSchema)),
+  agentcardWalletId: s.optional(s.lazy(() => agentcardwalletidSchema)),
+  stripeLinkConnectionId: s.optional(s.lazy(() => stripelinkconnectionidSchema)),
+  agenticAutofillGrantId: s.optional(s.lazy(() => agenticautofillgrantidSchema)),
+  attachedFileIds: s.optional(s.lazy(() => attachedfileidsSchema)),
+  secretBindings: s.optional(s.lazy(() => secretbindingsInternalSchema)),
+  opVaultId: s.optional(s.lazy(() => opvaultidInternalSchema)),
+  opVaultAllowedDomains: s.optional(s.lazy(() => opvaultalloweddomainsSchema)),
+  judge: s.optional(s.lazy(() => judgeInternalSchema)),
+  maxCostUsd: s.optional(s.lazy(() => maxcostusdInternalSchema)),
 };
 
-export const runCreateRequestInternalSchema: Schema<RunCreateRequest> = s.object<RunCreateRequest>(
-  runCreateRequestProperties,
-  { additionalProperties: s.json() },
-);
+export const runCreateRequestInternalSchema: Schema<RunCreateRequest> =
+  s.object<RunCreateRequest>(runCreateRequestProperties);
 
 export const runCreateRequestSchema: Schema<RunCreateRequest> = s.lazySchema(() =>
-  s.object<RunCreateRequest>(
-    {
-      ...runCreateRequestProperties,
-      task: s.string().check(s.minLength(1)),
-      browserSettings: s.optional(s.lazy(() => runBrowserSettingsSchema)),
-      keepAlive: s.optional(s.int().check(s.gte(120), s.lte(14400))),
-      attachedFileIds: s.optional(s.array(s.string()).check(s.maxLength(20))),
-      secretBindings: s.optional(s.array(s.lazy(() => secretBindingSchema)).check(s.maxLength(20))),
-      opVaultId: s.optional(s.string().check(s.maxLength(64))),
-      judge: s.optional(s.lazy(() => runJudgeSettingsSchema)),
-      maxCostUsd: s.optional(s.lazy(() => maxCostUsdSchema)),
-    },
-    { additionalProperties: s.json() },
-  ),
+  s.object<RunCreateRequest>({
+    ...runCreateRequestProperties,
+    task: s.string().check(s.minLength(1)),
+    browserSettings: s.optional(s.lazy(() => browserSettingsSchema)),
+    keepAlive: s.optional(s.lazy(() => keepaliveSchema)),
+    secretBindings: s.optional(s.lazy(() => secretbindingsSchema)),
+    opVaultId: s.optional(s.lazy(() => opvaultidSchema)),
+    judge: s.optional(s.lazy(() => judgeSchema)),
+    maxCostUsd: s.optional(s.lazy(() => maxcostusdSchema)),
+  }),
 );

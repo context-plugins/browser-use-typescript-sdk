@@ -7,45 +7,48 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { browserSessionStatusSchema, type BrowserSessionStatus } from "../models/browser-session-status.js";
 import {
-  browsersDownloadsResponseSchema,
-  type BrowsersDownloadsResponse,
-} from "../models/browsers-downloads-response.js";
+  apiKeySpendLimitErrorSchema,
+  type ApiKeySpendLimitError,
+} from "../models/api-key-spend-limit-error.js";
 import {
-  browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetSchema,
-  type BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet,
-} from "../models/browsers-downloads404-error-list-browser-session-downloads-browsers-session-id-downloads-get.js";
+  browserDownloadListResponseSchema,
+  type BrowserDownloadListResponse,
+} from "../models/browser-download-list-response.js";
 import {
-  browsersResponseCreateBrowserSessionBrowsersPostInternalSchema,
-  type BrowsersResponseCreateBrowserSessionBrowsersPost,
-} from "../models/browsers-response-create-browser-session-browsers-post.js";
+  browserSessionItemViewInternalSchema,
+  type BrowserSessionItemView,
+} from "../models/browser-session-item-view.js";
 import {
-  browsersResponseWithIdInternalSchema,
-  type BrowsersResponseWithId,
-} from "../models/browsers-response-with-id.js";
-import { browsersResponseInternalSchema, type BrowsersResponse } from "../models/browsers-response.js";
-import {
-  browsers402ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers402ErrorCreateBrowserSessionBrowsersPost,
-} from "../models/browsers402-error-create-browser-session-browsers-post.js";
-import {
-  browsers403ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers403ErrorCreateBrowserSessionBrowsersPost,
-} from "../models/browsers403-error-create-browser-session-browsers-post.js";
-import {
-  browsers404ErrorModelSchema,
-  type Browsers404ErrorModel,
-} from "../models/browsers404-error-model.js";
-import {
-  browsers429ErrorCreateBrowserSessionBrowsersPostSchema,
-  type Browsers429ErrorCreateBrowserSessionBrowsersPost,
-} from "../models/browsers429-error-create-browser-session-browsers-post.js";
+  browserSessionListResponseInternalSchema,
+  type BrowserSessionListResponse,
+} from "../models/browser-session-list-response.js";
+import { browserSessionViewInternalSchema, type BrowserSessionView } from "../models/browser-session-view.js";
 import {
   createBrowserSessionRequestInternalSchema,
   type CreateBrowserSessionRequest,
 } from "../models/create-browser-session-request.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
+import { profileNotFoundErrorSchema, type ProfileNotFoundError } from "../models/profile-not-found-error.js";
+import { sessionNotFoundErrorSchema, type SessionNotFoundError } from "../models/session-not-found-error.js";
+import {
+  sessionTimeoutLimitExceededErrorSchema,
+  type SessionTimeoutLimitExceededError,
+} from "../models/session-timeout-limit-exceeded-error.js";
+import {
+  tooManyConcurrentActiveSessionsErrorSchema,
+  type TooManyConcurrentActiveSessionsError,
+} from "../models/too-many-concurrent-active-sessions-error.js";
+import {
+  agentsessionidListBrowserSessionsBrowsersGetSchema,
+  type AgentsessionidListBrowserSessionsBrowsersGet,
+} from "../models/unions/agentsessionid-list-browser-sessions-browsers-get.js";
+import { cursorSchema, type Cursor } from "../models/unions/cursor.js";
+import { filterbySchema, type Filterby } from "../models/unions/filterby.js";
+import {
+  metadataListBrowserSessionsBrowsersGetSchema,
+  type MetadataListBrowserSessionsBrowsersGet,
+} from "../models/unions/metadata-list-browser-sessions-browsers-get.js";
 import {
   updateBrowserSessionRequestSchema,
   type UpdateBrowserSessionRequest,
@@ -65,7 +68,7 @@ export class Browsers {
   }
 
   /**
-   * create_browser_session_browsers_post
+   * Create Browser Session
    *
    * @remarks
    * Create a new browser session.
@@ -93,10 +96,7 @@ export class Browsers {
   createBrowserSessionBrowsersPost(
     request: Browsers.CreateBrowserSessionBrowsersPostRequest,
     options?: RequestOptions,
-  ): ApiPromise<
-    BrowsersResponseCreateBrowserSessionBrowsersPost,
-    Browsers.CreateBrowserSessionBrowsersPostError
-  > {
+  ): ApiPromise<BrowserSessionItemView, Browsers.CreateBrowserSessionBrowsersPostError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -108,7 +108,7 @@ export class Browsers {
         body: { kind: "json", value: request.body, schema: createBrowserSessionRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: browsersResponseCreateBrowserSessionBrowsersPostInternalSchema },
+        success: { kind: "json", schema: browserSessionItemViewInternalSchema },
         errorFactory: Browsers.CreateBrowserSessionBrowsersPostError,
       },
       options,
@@ -116,7 +116,7 @@ export class Browsers {
   }
 
   /**
-   * get_browser_session_browsers__session_id__get
+   * Get Browser Session
    *
    * @remarks
    * Get detailed browser session information including status and URLs.
@@ -133,7 +133,7 @@ export class Browsers {
   getBrowserSessionBrowsersSessionIdGet(
     request: Browsers.GetBrowserSessionBrowsersSessionIdGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<BrowsersResponseWithId, Browsers.GetBrowserSessionBrowsersSessionIdGetError> {
+  ): ApiPromise<BrowserSessionView, Browsers.GetBrowserSessionBrowsersSessionIdGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -145,7 +145,7 @@ export class Browsers {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: browsersResponseWithIdInternalSchema },
+        success: { kind: "json", schema: browserSessionViewInternalSchema },
         errorFactory: Browsers.GetBrowserSessionBrowsersSessionIdGetError,
       },
       options,
@@ -153,7 +153,7 @@ export class Browsers {
   }
 
   /**
-   * list_browser_session_downloads_browsers__session_id__downloads_get
+   * List Browser Session Downloads
    *
    * @remarks
    * List files the browser downloaded to S3 during the session.
@@ -174,7 +174,7 @@ export class Browsers {
     request: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest,
     options?: RequestOptions,
   ): ApiPromise<
-    BrowsersDownloadsResponse,
+    BrowserDownloadListResponse,
     Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError
   > {
     return this.#rawClient.execute(
@@ -185,14 +185,14 @@ export class Browsers {
         pathParams: [{ name: "session_id", value: request.sessionId, schema: s.string() }],
         query: [
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
-          { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
+          { name: "cursor", value: request.cursor, schema: s.optional(s.lazy(() => cursorSchema)) },
           { name: "includeUrls", value: request.includeUrls, schema: s.defaulted(s.boolean(), false) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: browsersDownloadsResponseSchema },
+        success: { kind: "json", schema: browserDownloadListResponseSchema },
         errorFactory: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError,
       },
       options,
@@ -200,7 +200,7 @@ export class Browsers {
   }
 
   /**
-   * list_browser_sessions_browsers_get
+   * List Browser Sessions
    *
    * @remarks
    * Get paginated list of browser sessions with optional status filtering.
@@ -224,7 +224,7 @@ export class Browsers {
   listBrowserSessionsBrowsersGet(
     request: Browsers.ListBrowserSessionsBrowsersGetRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<BrowsersResponse, Browsers.ListBrowserSessionsBrowsersGetError> {
+  ): ApiPromise<BrowserSessionListResponse, Browsers.ListBrowserSessionsBrowsersGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -232,21 +232,25 @@ export class Browsers {
         auth: this.#auth.apiKeyHeader,
         pathParams: [],
         query: [
-          { name: "metadata", value: request.metadata, schema: s.optional(s.array(s.string())) },
+          {
+            name: "metadata",
+            value: request.metadata,
+            schema: s.optional(s.lazy(() => metadataListBrowserSessionsBrowsersGetSchema)),
+          },
           { name: "pageSize", value: request.pageSize, schema: s.defaulted(s.int(), 10) },
           { name: "pageNumber", value: request.pageNumber, schema: s.defaulted(s.int(), 1) },
+          { name: "filterBy", value: request.filterBy, schema: s.optional(s.lazy(() => filterbySchema)) },
           {
-            name: "filterBy",
-            value: request.filterBy,
-            schema: s.optional(s.lazy(() => browserSessionStatusSchema)),
+            name: "agentSessionId",
+            value: request.agentSessionId,
+            schema: s.optional(s.lazy(() => agentsessionidListBrowserSessionsBrowsersGetSchema)),
           },
-          { name: "agentSessionId", value: request.agentSessionId, schema: s.optional(s.string()) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: browsersResponseInternalSchema },
+        success: { kind: "json", schema: browserSessionListResponseInternalSchema },
         errorFactory: Browsers.ListBrowserSessionsBrowsersGetError,
       },
       options,
@@ -254,7 +258,7 @@ export class Browsers {
   }
 
   /**
-   * update_browser_session_browsers__session_id__patch
+   * Update Browser Session
    *
    * @remarks
    * Stop a browser session.
@@ -275,7 +279,7 @@ export class Browsers {
   updateBrowserSessionBrowsersSessionIdPatch(
     request: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest,
     options?: RequestOptions,
-  ): ApiPromise<BrowsersResponseWithId, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError> {
+  ): ApiPromise<BrowserSessionView, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError> {
     return this.#rawClient.execute(
       {
         method: "PATCH",
@@ -287,7 +291,7 @@ export class Browsers {
         body: { kind: "json", value: request.body, schema: updateBrowserSessionRequestSchema },
       },
       {
-        success: { kind: "json", schema: browsersResponseWithIdInternalSchema },
+        success: { kind: "json", schema: browserSessionViewInternalSchema },
         errorFactory: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError,
       },
       options,
@@ -302,43 +306,30 @@ export namespace Browsers {
 
   export class CreateBrowserSessionBrowsersPostError extends ApiError {
     declare readonly payload:
-      | Declared<
-          "browsers402ErrorCreateBrowserSessionBrowsersPost",
-          Browsers402ErrorCreateBrowserSessionBrowsersPost
-        >
-      | Declared<
-          "browsers403ErrorCreateBrowserSessionBrowsersPost",
-          Browsers403ErrorCreateBrowserSessionBrowsersPost
-        >
-      | Declared<"browsers404ErrorModel", Browsers404ErrorModel>
+      | Declared<"apiKeySpendLimitError", ApiKeySpendLimitError>
+      | Declared<"sessionTimeoutLimitExceededError", SessionTimeoutLimitExceededError>
+      | Declared<"profileNotFoundError", ProfileNotFoundError>
       | Declared<"validationError", ValidationError>
-      | Declared<
-          "browsers429ErrorCreateBrowserSessionBrowsersPost",
-          Browsers429ErrorCreateBrowserSessionBrowsersPost
-        >
+      | Declared<"tooManyConcurrentActiveSessionsError", TooManyConcurrentActiveSessionsError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<CreateBrowserSessionBrowsersPostError> = [
       {
         on: 402,
-        kind: "browsers402ErrorCreateBrowserSessionBrowsersPost",
-        decode: { kind: "json", schema: browsers402ErrorCreateBrowserSessionBrowsersPostSchema },
+        kind: "apiKeySpendLimitError",
+        decode: { kind: "json", schema: apiKeySpendLimitErrorSchema },
       },
       {
         on: 403,
-        kind: "browsers403ErrorCreateBrowserSessionBrowsersPost",
-        decode: { kind: "json", schema: browsers403ErrorCreateBrowserSessionBrowsersPostSchema },
+        kind: "sessionTimeoutLimitExceededError",
+        decode: { kind: "json", schema: sessionTimeoutLimitExceededErrorSchema },
       },
-      {
-        on: 404,
-        kind: "browsers404ErrorModel",
-        decode: { kind: "json", schema: browsers404ErrorModelSchema },
-      },
+      { on: 404, kind: "profileNotFoundError", decode: { kind: "json", schema: profileNotFoundErrorSchema } },
       { on: 422, kind: "validationError", decode: { kind: "json", schema: validationErrorSchema } },
       {
         on: 429,
-        kind: "browsers429ErrorCreateBrowserSessionBrowsersPost",
-        decode: { kind: "json", schema: browsers429ErrorCreateBrowserSessionBrowsersPostSchema },
+        kind: "tooManyConcurrentActiveSessionsError",
+        decode: { kind: "json", schema: tooManyConcurrentActiveSessionsErrorSchema },
       },
     ];
   }
@@ -349,16 +340,12 @@ export namespace Browsers {
 
   export class GetBrowserSessionBrowsersSessionIdGetError extends ApiError {
     declare readonly payload:
-      | Declared<"browsers404ErrorModel", Browsers404ErrorModel>
+      | Declared<"sessionNotFoundError", SessionNotFoundError>
       | Declared<"httpValidationError", HttpValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<GetBrowserSessionBrowsersSessionIdGetError> = [
-      {
-        on: 404,
-        kind: "browsers404ErrorModel",
-        decode: { kind: "json", schema: browsers404ErrorModelSchema },
-      },
+      { on: 404, kind: "sessionNotFoundError", decode: { kind: "json", schema: sessionNotFoundErrorSchema } },
       { on: 422, kind: "httpValidationError", decode: { kind: "json", schema: httpValidationErrorSchema } },
     ];
   }
@@ -367,7 +354,7 @@ export namespace Browsers {
     sessionId: string;
     /** @default 50 */
     limit?: number;
-    cursor?: string;
+    cursor?: Cursor;
     /** @default false */
     includeUrls?: boolean;
   };
@@ -377,29 +364,19 @@ export namespace Browsers {
       s.object<ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest>({
         sessionId: s.string(),
         limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
-        cursor: s.optional(s.string()),
+        cursor: s.optional(s.lazy(() => cursorSchema)),
         includeUrls: s.defaulted(s.boolean(), false),
       }),
     );
 
   export class ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError extends ApiError {
     declare readonly payload:
-      | Declared<
-          "browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet",
-          BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet
-        >
+      | Declared<"sessionNotFoundError", SessionNotFoundError>
       | Declared<"httpValidationError", HttpValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError> = [
-      {
-        on: 404,
-        kind: "browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet",
-        decode: {
-          kind: "json",
-          schema: browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetSchema,
-        },
-      },
+      { on: 404, kind: "sessionNotFoundError", decode: { kind: "json", schema: sessionNotFoundErrorSchema } },
       { on: 422, kind: "httpValidationError", decode: { kind: "json", schema: httpValidationErrorSchema } },
     ];
   }
@@ -409,23 +386,23 @@ export namespace Browsers {
      * Only browsers tagged with every one of these terms. `key` matches any value; `key=value`
      * matches exactly. Repeat the param to require more than one (AND).
      */
-    metadata?: string[];
+    metadata?: MetadataListBrowserSessionsBrowsersGet;
     /** @default 10 */
     pageSize?: number;
     /** @default 1 */
     pageNumber?: number;
-    filterBy?: BrowserSessionStatus;
-    agentSessionId?: string;
+    filterBy?: Filterby;
+    agentSessionId?: AgentsessionidListBrowserSessionsBrowsersGet;
   };
 
   export const listBrowserSessionsBrowsersGetRequestSchema: Schema<ListBrowserSessionsBrowsersGetRequest> =
     s.lazySchema(() =>
       s.object<ListBrowserSessionsBrowsersGetRequest>({
-        metadata: s.optional(s.array(s.string())),
+        metadata: s.optional(s.lazy(() => metadataListBrowserSessionsBrowsersGetSchema)),
         pageSize: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 10),
         pageNumber: s.defaulted(s.int().check(s.gte(1)), 1),
-        filterBy: s.optional(s.lazy(() => browserSessionStatusSchema)),
-        agentSessionId: s.optional(s.string()),
+        filterBy: s.optional(s.lazy(() => filterbySchema)),
+        agentSessionId: s.optional(s.lazy(() => agentsessionidListBrowserSessionsBrowsersGetSchema)),
       }),
     );
 
@@ -444,16 +421,12 @@ export namespace Browsers {
 
   export class UpdateBrowserSessionBrowsersSessionIdPatchError extends ApiError {
     declare readonly payload:
-      | Declared<"browsers404ErrorModel", Browsers404ErrorModel>
+      | Declared<"sessionNotFoundError", SessionNotFoundError>
       | Declared<"validationError", ValidationError>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<UpdateBrowserSessionBrowsersSessionIdPatchError> = [
-      {
-        on: 404,
-        kind: "browsers404ErrorModel",
-        decode: { kind: "json", schema: browsers404ErrorModelSchema },
-      },
+      { on: 404, kind: "sessionNotFoundError", decode: { kind: "json", schema: sessionNotFoundErrorSchema } },
       { on: 422, kind: "validationError", decode: { kind: "json", schema: validationErrorSchema } },
     ];
   }

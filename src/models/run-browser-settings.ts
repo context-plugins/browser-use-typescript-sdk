@@ -1,7 +1,19 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { customProxyInternalSchema, customProxySchema, type CustomProxy } from "./custom-proxy.js";
-import { proxyCountryCodeSchema, type ProxyCountryCode } from "./proxy-country-code.js";
+import { allowresizingSchema, type Allowresizing } from "./unions/allowresizing.js";
+import {
+  customProxyRunBrowserSettingsInternalSchema,
+  customProxyRunBrowserSettingsSchema,
+  type CustomProxyRunBrowserSettings,
+} from "./unions/custom-proxy-run-browser-settings.js";
+import { profileidModelSchema, type ProfileidModel } from "./unions/profileid-model.js";
+import {
+  proxyCountryCodeRunBrowserSettingsSchema,
+  type ProxyCountryCodeRunBrowserSettings,
+} from "./unions/proxy-country-code-run-browser-settings.js";
+import { recordModelSchema, type RecordModel } from "./unions/record-model.js";
+import { screenheightInternalSchema, screenheightSchema, type Screenheight } from "./unions/screenheight.js";
+import { screenwidthInternalSchema, screenwidthSchema, type Screenwidth } from "./unions/screenwidth.js";
 
 /**
  * Browser config, owned by the browser row (never the run). Follow-ups: omitted fields inherit the
@@ -16,34 +28,34 @@ export type RunBrowserSettings = {
    * ID of a browser profile to load into the session. Profiles persist cookies, local storage, and
    * other browser state across sessions.
    */
-  profileId?: string;
+  profileId?: ProfileidModel;
   /**
    * ISO country code to proxy the browser through. Defaults to US. Pass null to run without a
    * proxy.
    */
-  proxyCountryCode?: ProxyCountryCode;
+  proxyCountryCode?: ProxyCountryCodeRunBrowserSettings;
   /**
    * Custom proxy for the browser. Overrides proxyCountryCode. Never stored or inherited by
    * follow-up runs; pass it on each run that should use it.
    */
-  customProxy?: CustomProxy;
+  customProxy?: CustomProxyRunBrowserSettings;
   /** Custom screen width in pixels for the browser. */
-  screenWidth?: number;
+  screenWidth?: Screenwidth;
   /** Custom screen height in pixels for the browser. */
-  screenHeight?: number;
+  screenHeight?: Screenheight;
   /**
    * Let you or the agent resize the browser window over CDP. Resizing makes the browser easier to
    * detect. API runs default to off. Follow-up runs inherit the value of the previous browser. The
    * value applies only when the run starts a new browser.
    */
-  allowResizing?: boolean;
+  allowResizing?: Allowresizing;
   /**
    * Record the browser session to an mp4, retrievable via GET /browsers/{id} once the browser
    * stops. API runs default to off; pass true to enable. Like other browser settings, this only
    * applies when a new browser is provisioned: a follow-up that reuses the session's live browser
    * keeps that browser's recording state. Ignored (always off) for Zero Data Retention projects.
    */
-  record?: boolean;
+  record?: RecordModel;
   /**
    * Up to 3 ready extensions from POST /api/v4/extensions to install in every browser of the
    * session. Follow-up runs inherit the session's extensions; passing a different set returns 400.
@@ -57,13 +69,13 @@ export type RunBrowserSettings = {
 };
 
 const runBrowserSettingsProperties: s.Shape<RunBrowserSettings> = {
-  profileId: s.optional(s.string()),
-  proxyCountryCode: s.optional(s.lazy(() => proxyCountryCodeSchema)),
-  customProxy: s.optional(s.lazy(() => customProxyInternalSchema)),
-  screenWidth: s.optional(s.int()),
-  screenHeight: s.optional(s.int()),
-  allowResizing: s.optional(s.boolean()),
-  record: s.optional(s.boolean()),
+  profileId: s.optional(s.lazy(() => profileidModelSchema)),
+  proxyCountryCode: s.optional(s.lazy(() => proxyCountryCodeRunBrowserSettingsSchema)),
+  customProxy: s.optional(s.lazy(() => customProxyRunBrowserSettingsInternalSchema)),
+  screenWidth: s.optional(s.lazy(() => screenwidthInternalSchema)),
+  screenHeight: s.optional(s.lazy(() => screenheightInternalSchema)),
+  allowResizing: s.optional(s.lazy(() => allowresizingSchema)),
+  record: s.optional(s.lazy(() => recordModelSchema)),
   extensionIds: s.optional(s.array(s.string())),
 };
 
@@ -76,9 +88,9 @@ export const runBrowserSettingsSchema: Schema<RunBrowserSettings> = s.lazySchema
   s.object<RunBrowserSettings>(
     {
       ...runBrowserSettingsProperties,
-      customProxy: s.optional(s.lazy(() => customProxySchema)),
-      screenWidth: s.optional(s.int().check(s.gte(320), s.lte(6144))),
-      screenHeight: s.optional(s.int().check(s.gte(320), s.lte(3456))),
+      customProxy: s.optional(s.lazy(() => customProxyRunBrowserSettingsSchema)),
+      screenWidth: s.optional(s.lazy(() => screenwidthSchema)),
+      screenHeight: s.optional(s.lazy(() => screenheightSchema)),
       extensionIds: s.optional(s.array(s.string()).check(s.maxLength(3))),
     },
     { additionalProperties: s.json() },

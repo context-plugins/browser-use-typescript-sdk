@@ -7,12 +7,17 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
+import {
+  apiKeySpendLimitErrorSchema,
+  type ApiKeySpendLimitError,
+} from "../models/api-key-spend-limit-error.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
 import { queueListResponseSchema, type QueueListResponse } from "../models/queue-list-response.js";
 import {
   queueMessageRequestInternalSchema,
   type QueueMessageRequest,
 } from "../models/queue-message-request.js";
+import { queuedMessageSchema, type QueuedMessage } from "../models/queued-message.js";
 import {
   sessionCostCapRequestInternalSchema,
   type SessionCostCapRequest,
@@ -21,33 +26,24 @@ import {
   sessionCostCapResponseSchema,
   type SessionCostCapResponse,
 } from "../models/session-cost-cap-response.js";
+import { sessionCostResponseSchema, type SessionCostResponse } from "../models/session-cost-response.js";
+import { sessionInfoSchema, type SessionInfo } from "../models/session-info.js";
+import { sessionListResponseSchema, type SessionListResponse } from "../models/session-list-response.js";
 import { sessionShareInfoSchema, type SessionShareInfo } from "../models/session-share-info.js";
 import {
   sessionShareUpdateRequestSchema,
   type SessionShareUpdateRequest,
 } from "../models/session-share-update-request.js";
+import { sessionUpdateRequestSchema, type SessionUpdateRequest } from "../models/session-update-request.js";
+import { cursorSchema, type Cursor } from "../models/unions/cursor.js";
 import {
-  sessionUpdateRequestInternalSchema,
-  type SessionUpdateRequest,
-} from "../models/session-update-request.js";
-import { sessionsCostResponseSchema, type SessionsCostResponse } from "../models/sessions-cost-response.js";
+  responseGetSessionShareSessionsSessionIdShareGetSchema,
+  type ResponseGetSessionShareSessionsSessionIdShareGet,
+} from "../models/unions/response-get-session-share-sessions-session-id-share-get.js";
 import {
-  sessionsQueueResponseSchema,
-  type SessionsQueueResponse,
-} from "../models/sessions-queue-response.js";
-import {
-  sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePostSchema,
-  type SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost,
-} from "../models/sessions-queue402-error-queue-session-message-sessions-session-id-queue-post.js";
-import {
-  sessionsResponseWithSessionIdSchema,
-  type SessionsResponseWithSessionId,
-} from "../models/sessions-response-with-session-id.js";
-import { sessionsResponseSchema, type SessionsResponse } from "../models/sessions-response.js";
-import {
-  sessionsShareResponseSchema,
-  type SessionsShareResponse,
-} from "../models/sessions-share-response.js";
+  xv4QueueDeduplicateSchema,
+  type XV4QueueDeduplicate,
+} from "../models/unions/xv4-queue-deduplicate.js";
 import type { Servers } from "../servers.js";
 
 export class Sessions {
@@ -62,7 +58,7 @@ export class Sessions {
   }
 
   /**
-   * cancel_queued_message_sessions__session_id__queue__message_id__delete
+   * Cancel Queued Message
    *
    * @remarks
    * Remove a still-pending queued message; 409 once the drain has claimed it.
@@ -79,10 +75,7 @@ export class Sessions {
   cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(
     request: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteRequest,
     options?: RequestOptions,
-  ): ApiPromise<
-    SessionsQueueResponse,
-    Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError
-  > {
+  ): ApiPromise<QueuedMessage, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError> {
     return this.#rawClient.execute(
       {
         method: "DELETE",
@@ -97,7 +90,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsQueueResponseSchema },
+        success: { kind: "json", schema: queuedMessageSchema },
         errorFactory: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError,
       },
       options,
@@ -105,7 +98,7 @@ export class Sessions {
   }
 
   /**
-   * create_session_share_sessions__session_id__share_post
+   * Create Session Share
    *
    * @remarks
    * Enable sharing: reactivates the session's existing share (stable token, so a link that was
@@ -123,7 +116,7 @@ export class Sessions {
   createSessionShareSessionsSessionIdSharePost(
     request: Sessions.CreateSessionShareSessionsSessionIdSharePostRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsShareResponse, Sessions.CreateSessionShareSessionsSessionIdSharePostError> {
+  ): ApiPromise<SessionShareInfo, Sessions.CreateSessionShareSessionsSessionIdSharePostError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -135,7 +128,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsShareResponseSchema },
+        success: { kind: "json", schema: sessionShareInfoSchema },
         errorFactory: Sessions.CreateSessionShareSessionsSessionIdSharePostError,
       },
       options,
@@ -143,7 +136,7 @@ export class Sessions {
   }
 
   /**
-   * delete_session_sessions__session_id__delete
+   * Delete Session
    *
    * @remarks
    * Delete a session: it disappears from the session lists and can no longer be opened or
@@ -191,7 +184,7 @@ export class Sessions {
   }
 
   /**
-   * get_session_cost_sessions__session_id__cost_get
+   * Get Session Cost
    *
    * @remarks
    * Everything this session has cost so far, split by source.
@@ -219,7 +212,7 @@ export class Sessions {
   getSessionCostSessionsSessionIdCostGet(
     request: Sessions.GetSessionCostSessionsSessionIdCostGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError> {
+  ): ApiPromise<SessionCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -231,7 +224,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsCostResponseSchema },
+        success: { kind: "json", schema: sessionCostResponseSchema },
         errorFactory: Sessions.GetSessionCostSessionsSessionIdCostGetError,
       },
       options,
@@ -239,7 +232,7 @@ export class Sessions {
   }
 
   /**
-   * get_session_queue_message_sessions__session_id__queue__message_id__get
+   * Get Session Queue Message
    *
    * @remarks
    * Read one queued message including terminal handoff states.
@@ -256,10 +249,7 @@ export class Sessions {
   getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(
     request: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<
-    SessionsQueueResponse,
-    Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError
-  > {
+  ): ApiPromise<QueuedMessage, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -274,7 +264,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsQueueResponseSchema },
+        success: { kind: "json", schema: queuedMessageSchema },
         errorFactory: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError,
       },
       options,
@@ -282,7 +272,7 @@ export class Sessions {
   }
 
   /**
-   * get_session_sessions__session_id__get
+   * Get Session
    *
    * @remarks
    * Session detail — the same slim shape as one GET /sessions row (its latest run). Doubles as the
@@ -301,7 +291,7 @@ export class Sessions {
   getSessionSessionsSessionIdGet(
     request: Sessions.GetSessionSessionsSessionIdGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsResponseWithSessionId, Sessions.GetSessionSessionsSessionIdGetError> {
+  ): ApiPromise<SessionInfo, Sessions.GetSessionSessionsSessionIdGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -313,7 +303,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsResponseWithSessionIdSchema },
+        success: { kind: "json", schema: sessionInfoSchema },
         errorFactory: Sessions.GetSessionSessionsSessionIdGetError,
       },
       options,
@@ -321,7 +311,7 @@ export class Sessions {
   }
 
   /**
-   * get_session_share_sessions__session_id__share_get
+   * Get Session Share
    *
    * @remarks
    * The session's share link (active or not); null if never shared.
@@ -338,7 +328,10 @@ export class Sessions {
   getSessionShareSessionsSessionIdShareGet(
     request: Sessions.GetSessionShareSessionsSessionIdShareGetRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionShareInfo, Sessions.GetSessionShareSessionsSessionIdShareGetError> {
+  ): ApiPromise<
+    ResponseGetSessionShareSessionsSessionIdShareGet,
+    Sessions.GetSessionShareSessionsSessionIdShareGetError
+  > {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -350,7 +343,7 @@ export class Sessions {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionShareInfoSchema },
+        success: { kind: "json", schema: responseGetSessionShareSessionsSessionIdShareGetSchema },
         errorFactory: Sessions.GetSessionShareSessionsSessionIdShareGetError,
       },
       options,
@@ -358,7 +351,7 @@ export class Sessions {
   }
 
   /**
-   * list_session_queue_sessions__session_id__queue_get
+   * List Session Queue
    *
    * @remarks
    * List open messages, recently delivered queued messages, and steering cutoffs.
@@ -410,7 +403,7 @@ export class Sessions {
   }
 
   /**
-   * list_sessions_sessions_get
+   * List Sessions
    *
    * @remarks
    * List the project's V4 sessions — one row per session (its most recent run), most-recent first.
@@ -436,7 +429,7 @@ export class Sessions {
   listSessionsSessionsGet(
     request: Sessions.ListSessionsSessionsGetRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<SessionsResponse, Sessions.ListSessionsSessionsGetError> {
+  ): ApiPromise<SessionListResponse, Sessions.ListSessionsSessionsGetError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -445,13 +438,13 @@ export class Sessions {
         pathParams: [],
         query: [
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 20) },
-          { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
+          { name: "cursor", value: request.cursor, schema: s.optional(s.lazy(() => cursorSchema)) },
         ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: sessionsResponseSchema },
+        success: { kind: "json", schema: sessionListResponseSchema },
         errorFactory: Sessions.ListSessionsSessionsGetError,
       },
       options,
@@ -459,7 +452,7 @@ export class Sessions {
   }
 
   /**
-   * purge_session_sessions__session_id__purge_post
+   * Purge Session
    *
    * @remarks
    * Purge V4 session data; return 202 while active work or uploads defer deletion.
@@ -502,7 +495,7 @@ export class Sessions {
   }
 
   /**
-   * queue_session_message_sessions__session_id__queue_post
+   * Queue Session Message
    *
    * @remarks
    * Send a message to a session. If the session is busy it waits on the queue and runs as the next
@@ -523,7 +516,7 @@ export class Sessions {
   queueSessionMessageSessionsSessionIdQueuePost(
     request: Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsQueueResponse, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError> {
+  ): ApiPromise<QueuedMessage, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -535,14 +528,14 @@ export class Sessions {
           {
             name: "X-V4-Queue-Deduplicate",
             value: request.xV4QueueDeduplicate,
-            schema: s.optional(s.string()),
+            schema: s.optional(s.lazy(() => xv4QueueDeduplicateSchema)),
           },
           { name: "Idempotency-Key", value: uuid(), schema: s.string() },
         ],
         body: { kind: "json", value: request.body, schema: queueMessageRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: sessionsQueueResponseSchema },
+        success: { kind: "json", schema: queuedMessageSchema },
         errorFactory: Sessions.QueueSessionMessageSessionsSessionIdQueuePostError,
       },
       options,
@@ -550,7 +543,7 @@ export class Sessions {
   }
 
   /**
-   * update_session_cost_cap_sessions__session_id__cost_cap_patch
+   * Update Session Cost Cap
    *
    * @remarks
    * Update the active run cap without starting another run.
@@ -587,7 +580,7 @@ export class Sessions {
   }
 
   /**
-   * update_session_sessions__session_id__patch
+   * Update Session
    *
    * @remarks
    * Rename a session.
@@ -609,7 +602,7 @@ export class Sessions {
   updateSessionSessionsSessionIdPatch(
     request: Sessions.UpdateSessionSessionsSessionIdPatchRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsResponseWithSessionId, Sessions.UpdateSessionSessionsSessionIdPatchError> {
+  ): ApiPromise<SessionInfo, Sessions.UpdateSessionSessionsSessionIdPatchError> {
     return this.#rawClient.execute(
       {
         method: "PATCH",
@@ -618,10 +611,10 @@ export class Sessions {
         pathParams: [{ name: "session_id", value: request.sessionId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: sessionUpdateRequestInternalSchema },
+        body: { kind: "json", value: request.body, schema: sessionUpdateRequestSchema },
       },
       {
-        success: { kind: "json", schema: sessionsResponseWithSessionIdSchema },
+        success: { kind: "json", schema: sessionInfoSchema },
         errorFactory: Sessions.UpdateSessionSessionsSessionIdPatchError,
       },
       options,
@@ -629,7 +622,7 @@ export class Sessions {
   }
 
   /**
-   * update_session_share_sessions__session_id__share_put
+   * Update Session Share
    *
    * @remarks
    * Toggle the session's share link on/off.
@@ -646,7 +639,7 @@ export class Sessions {
   updateSessionShareSessionsSessionIdSharePut(
     request: Sessions.UpdateSessionShareSessionsSessionIdSharePutRequest,
     options?: RequestOptions,
-  ): ApiPromise<SessionsShareResponse, Sessions.UpdateSessionShareSessionsSessionIdSharePutError> {
+  ): ApiPromise<SessionShareInfo, Sessions.UpdateSessionShareSessionsSessionIdSharePutError> {
     return this.#rawClient.execute(
       {
         method: "PUT",
@@ -658,7 +651,7 @@ export class Sessions {
         body: { kind: "json", value: request.body, schema: sessionShareUpdateRequestSchema },
       },
       {
-        success: { kind: "json", schema: sessionsShareResponseSchema },
+        success: { kind: "json", schema: sessionShareInfoSchema },
         errorFactory: Sessions.UpdateSessionShareSessionsSessionIdSharePutError,
       },
       options,
@@ -821,14 +814,14 @@ export namespace Sessions {
     /** Max sessions per page (max 100). @default 20 */
     limit?: number;
     /** Keyset cursor from a prior response. */
-    cursor?: string;
+    cursor?: Cursor;
   };
 
   export const listSessionsSessionsGetRequestSchema: Schema<ListSessionsSessionsGetRequest> = s.lazySchema(
     () =>
       s.object<ListSessionsSessionsGetRequest>({
         limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 20),
-        cursor: s.optional(s.string()),
+        cursor: s.optional(s.lazy(() => cursorSchema)),
       }),
   );
 
@@ -866,16 +859,13 @@ export namespace Sessions {
 
   export type QueueSessionMessageSessionsSessionIdQueuePostRequest = {
     sessionId: string;
-    xV4QueueDeduplicate?: string;
+    xV4QueueDeduplicate?: XV4QueueDeduplicate;
     body: QueueMessageRequest;
   };
 
   export class QueueSessionMessageSessionsSessionIdQueuePostError extends ApiError {
     declare readonly payload:
-      | Declared<
-          "sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost",
-          SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost
-        >
+      | Declared<"apiKeySpendLimitError", ApiKeySpendLimitError>
       | Declared<"error403", undefined>
       | Declared<"error404", undefined>
       | Declared<"error429", undefined>
@@ -885,11 +875,8 @@ export namespace Sessions {
     static readonly errors: ErrorDecoders<QueueSessionMessageSessionsSessionIdQueuePostError> = [
       {
         on: 402,
-        kind: "sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost",
-        decode: {
-          kind: "json",
-          schema: sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePostSchema,
-        },
+        kind: "apiKeySpendLimitError",
+        decode: { kind: "json", schema: apiKeySpendLimitErrorSchema },
       },
       { on: 403, kind: "error403", decode: { kind: "empty" } },
       { on: 404, kind: "error404", decode: { kind: "empty" } },

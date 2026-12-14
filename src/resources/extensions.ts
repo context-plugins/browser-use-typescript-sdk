@@ -28,7 +28,7 @@ export class Extensions {
   }
 
   /**
-   * delete_extension_extensions__extension_id__delete
+   * Delete Extension
    *
    * @remarks
    * Permanently delete an extension without affecting running browsers.
@@ -65,7 +65,7 @@ export class Extensions {
   }
 
   /**
-   * get_extension_extensions__extension_id__get
+   * Get Extension
    *
    * @remarks
    * Get an uploaded extension by its ID.
@@ -102,7 +102,7 @@ export class Extensions {
   }
 
   /**
-   * list_extensions_extensions_get
+   * List Extensions
    *
    * @remarks
    * List the extensions uploaded to this project.
@@ -142,7 +142,7 @@ export class Extensions {
   }
 
   /**
-   * upload_extension_extensions_post
+   * Upload Extension
    *
    * @remarks
    * Upload a Manifest V3 extension as a ZIP file with manifest.json at its root.

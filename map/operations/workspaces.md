@@ -131,13 +131,14 @@ Accessor: `client.workspaces` · Source: `src/resources/workspaces.ts` · 8 oper
 | `workspaceId` | `path` | `workspace_id` | `string` | yes | — |
 | `prefix` | `query` | — | `string` | no | — |
 | `limit` | `query` | — | `number` | no | `50` |
-| `cursor` | `query` | — | `string` | no | — |
+| `cursor` | `query` | — | `Cursor` | no | — |
 | `includeUrls` | `query` | — | `boolean` | no | `false` |
-| `contentDisposition` | `query` | — | `Contentdisposition` | no | — |
+| `contentDisposition` | `query` | — | `ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Contentdisposition` | `contentdispositionSchema` | `src/models/contentdisposition.ts` |
+| `Cursor` | `cursorSchema` | `src/models/unions/cursor.ts` |
+| `ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet` | `contentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGetSchema` | `src/models/unions/contentdisposition-list-workspace-files-workspaces-workspace-id-files-get.ts` |
 | `WorkspaceFileListResponse` | `workspaceFileListResponseSchema` | `src/models/workspace-file-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 

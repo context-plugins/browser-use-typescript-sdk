@@ -1,23 +1,35 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { browserExtensionViewSchema, type BrowserExtensionView } from "./browser-extension-view.js";
-import { browserSessionStatus2Schema, type BrowserSessionStatus2 } from "./browser-session-status2.js";
+import {
+  browserSessionStatusVariantZmmawcSchema,
+  type BrowserSessionStatusVariantZmmawc,
+} from "./browser-session-status-variant-zmmawc.js";
+import { agentSessionIdSchema, type AgentSessionId } from "./unions/agent-session-id.js";
+import { cdpUrlSchema, type CdpUrl } from "./unions/cdp-url.js";
+import { finishedAtSchema, type FinishedAt } from "./unions/finished-at.js";
+import { liveUrlSchema, type LiveUrl } from "./unions/live-url.js";
+import {
+  recordingUrlBrowserSessionItemViewSchema,
+  type RecordingUrlBrowserSessionItemView,
+} from "./unions/recording-url-browser-session-item-view.js";
 
 /** View model for representing a browser session in list views. */
 export type BrowserSessionItemView = {
   /** Unique identifier for the session */
   id: string;
-  status: BrowserSessionStatus2;
+  /** Current status of the session (active/stopped) */
+  status: BrowserSessionStatusVariantZmmawc;
   /** URL where the browser can be viewed live in real-time */
-  liveUrl?: string;
+  liveUrl?: LiveUrl;
   /** Chrome DevTools Protocol URL for browser automation */
-  cdpUrl?: string;
+  cdpUrl?: CdpUrl;
   /** Timestamp when the session will timeout */
   timeoutAt: Date;
   /** Timestamp when the session was created and started */
   startedAt: Date;
   /** Timestamp when the session was stopped (None if still active) */
-  finishedAt?: Date;
+  finishedAt?: FinishedAt;
   /** Amount of proxy data used in MB @default "0" */
   proxyUsedMb?: string;
   /** Cost of proxy usage in USD @default "0" */
@@ -25,12 +37,12 @@ export type BrowserSessionItemView = {
   /** Cost of browser session hosting in USD @default "0" */
   browserCost?: string;
   /** ID of the agent session that created this browser (None for standalone BaaS sessions) */
-  agentSessionId?: string;
+  agentSessionId?: AgentSessionId;
   /**
    * Presigned URL to download the session recording. Only populated on `GET /api/v2/browsers/{id}`;
    * always `null` in list responses.
    */
-  recordingUrl?: string;
+  recordingUrl?: RecordingUrlBrowserSessionItemView;
   /** Caller-supplied labels set when the browser was created. */
   metadata?: Record<string, string>;
   /** Extensions installed in the browser, in the order of `extensionIds`. */
@@ -41,17 +53,17 @@ export type BrowserSessionItemView = {
 
 const browserSessionItemViewProperties: s.Shape<BrowserSessionItemView> = {
   id: s.string(),
-  status: browserSessionStatus2Schema,
-  liveUrl: s.optional(s.string()),
-  cdpUrl: s.optional(s.string()),
+  status: browserSessionStatusVariantZmmawcSchema,
+  liveUrl: s.optional(s.lazy(() => liveUrlSchema)),
+  cdpUrl: s.optional(s.lazy(() => cdpUrlSchema)),
   timeoutAt: s.dateTime(),
   startedAt: s.dateTime(),
-  finishedAt: s.optional(s.dateTime()),
+  finishedAt: s.optional(s.lazy(() => finishedAtSchema)),
   proxyUsedMb: s.defaulted(s.string(), "0"),
   proxyCost: s.defaulted(s.string(), "0"),
   browserCost: s.defaulted(s.string(), "0"),
-  agentSessionId: s.optional(s.string()),
-  recordingUrl: s.optional(s.string()),
+  agentSessionId: s.optional(s.lazy(() => agentSessionIdSchema)),
+  recordingUrl: s.optional(s.lazy(() => recordingUrlBrowserSessionItemViewSchema)),
   metadata: s.optional(s.record(s.string(), s.string())),
   extensions: s.optional(s.array(s.lazy(() => browserExtensionViewSchema))),
 };

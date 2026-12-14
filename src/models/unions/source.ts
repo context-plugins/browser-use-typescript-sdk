@@ -11,17 +11,18 @@ import {
   type OnePasswordSecretSource,
 } from "../one-password-secret-source.js";
 
-export type Source = OnePasswordSecretSource | InlineSecretSource;
+export type Source =
+  | (InlineSecretSource & { type: "inline" })
+  | (OnePasswordSecretSource & { type: "onepassword" });
 
-export const sourceInternalSchema: Schema<Source> = s.of<Source>(
-  s.union([
-    s.lazy(() => onePasswordSecretSourceInternalSchema),
-    s.lazy(() => inlineSecretSourceInternalSchema),
-  ]),
-);
+export const sourceInternalSchema: Schema<Source> = s.discriminatedUnion<Source>("type", {
+  inline: inlineSecretSourceInternalSchema,
+  onepassword: onePasswordSecretSourceInternalSchema,
+});
 
 export const sourceSchema: Schema<Source> = s.lazySchema(() =>
-  s.of<Source>(
-    s.union([s.lazy(() => onePasswordSecretSourceSchema), s.lazy(() => inlineSecretSourceSchema)]),
-  ),
+  s.discriminatedUnion<Source>("type", {
+    inline: inlineSecretSourceSchema,
+    onepassword: onePasswordSecretSourceSchema,
+  }),
 );

@@ -1,17 +1,22 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { modeSchema, type Mode } from "./mode.js";
-import { status1Schema, type Status1 } from "./status1.js";
+import {
+  statusBrowserUsePublicApiV4SessionsApiSchema,
+  type StatusBrowserUsePublicApiV4SessionsApi,
+} from "./status-browser-use-public-api-v4-sessions-api.js";
+import { attachedfileidsSchema, type Attachedfileids } from "./unions/attachedfileids.js";
+import { runidSchema, type Runid } from "./unions/runid.js";
 
 /** One message on a session's queue (a v4_session_input row). */
 export type QueuedMessage = {
   id: number;
   sessionId: string;
-  runId: string;
+  runId: Runid;
   mode: Mode;
-  status: Status1;
+  status: StatusBrowserUsePublicApiV4SessionsApi;
   text: string;
-  attachedFileIds?: string[];
+  attachedFileIds?: Attachedfileids;
   createdAt: Date;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
@@ -21,11 +26,11 @@ export const queuedMessageSchema: Schema<QueuedMessage> = s.object<QueuedMessage
   {
     id: s.int(),
     sessionId: s.string(),
-    runId: s.string(),
+    runId: runidSchema,
     mode: modeSchema,
-    status: status1Schema,
+    status: statusBrowserUsePublicApiV4SessionsApiSchema,
     text: s.string(),
-    attachedFileIds: s.optional(s.array(s.string())),
+    attachedFileIds: s.optional(s.lazy(() => attachedfileidsSchema)),
     createdAt: s.dateTime(),
   },
   { additionalProperties: s.json() },

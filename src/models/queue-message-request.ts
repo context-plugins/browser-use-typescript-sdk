@@ -1,5 +1,6 @@
 import * as s from "../core/validation/index.js";
-import type { JsonValue, Schema } from "../core/validation/schema.js";
+import type { Schema } from "../core/validation/schema.js";
+import { attachedfileidsSchema, type Attachedfileids } from "./unions/attachedfileids.js";
 
 /**
  * Send a message to a session. If the session is busy the message waits on the queue and runs as
@@ -14,29 +15,22 @@ export type QueueMessageRequest = {
   text: string;
   /** @default false */
   interrupt?: boolean;
-  attachedFileIds?: string[];
-  /** Properties the service sent or accepts beyond those declared. */
-  additionalProperties?: Record<string, JsonValue>;
+  attachedFileIds?: Attachedfileids;
 };
 
 const queueMessageRequestProperties: s.Shape<QueueMessageRequest> = {
   text: s.string(),
   interrupt: s.defaulted(s.boolean(), false),
-  attachedFileIds: s.optional(s.array(s.string())),
+  attachedFileIds: s.optional(s.lazy(() => attachedfileidsSchema)),
 };
 
 export const queueMessageRequestInternalSchema: Schema<QueueMessageRequest> = s.object<QueueMessageRequest>(
   queueMessageRequestProperties,
-  { additionalProperties: s.json() },
 );
 
 export const queueMessageRequestSchema: Schema<QueueMessageRequest> = s.lazySchema(() =>
-  s.object<QueueMessageRequest>(
-    {
-      ...queueMessageRequestProperties,
-      text: s.string().check(s.minLength(1)),
-      attachedFileIds: s.optional(s.array(s.string()).check(s.maxLength(20))),
-    },
-    { additionalProperties: s.json() },
-  ),
+  s.object<QueueMessageRequest>({
+    ...queueMessageRequestProperties,
+    text: s.string().check(s.minLength(1)),
+  }),
 );

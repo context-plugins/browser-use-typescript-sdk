@@ -1,9 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { locSchema, type Loc } from "./unions/loc.js";
+import { locationSchema, type Location } from "./unions/location.js";
 
 export type ValidationErrorError = {
-  loc: Loc[];
+  loc: Location[];
   msg: string;
   type: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -12,7 +12,7 @@ export type ValidationErrorError = {
 
 export const validationErrorErrorSchema: Schema<ValidationErrorError> = s.object<ValidationErrorError>(
   {
-    loc: s.array(s.lazy(() => locSchema)),
+    loc: s.array(s.lazy(() => locationSchema)),
     msg: s.string(),
     type: s.string(),
   },

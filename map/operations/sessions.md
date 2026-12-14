@@ -8,12 +8,12 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 ### cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete
 
-- **Signature**: `cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteRequest, options?: RequestOptions): ApiPromise<SessionsQueueResponse, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError>`
+- **Signature**: `cancelQueuedMessageSessionsSessionIdQueueMessageIdDelete(request: Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteRequest, options?: RequestOptions): ApiPromise<QueuedMessage, Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError>`
 - **Wire**: `DELETE /sessions/{session_id}/queue/{message_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `SessionsQueueResponse`
+- **Returns**: `QueuedMessage`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"error409"` [409] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -26,17 +26,17 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsQueueResponse` | `sessionsQueueResponseSchema` | `src/models/sessions-queue-response.ts` |
+| `QueuedMessage` | `queuedMessageSchema` | `src/models/queued-message.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### createSessionShareSessionsSessionIdSharePost
 
-- **Signature**: `createSessionShareSessionsSessionIdSharePost(request: Sessions.CreateSessionShareSessionsSessionIdSharePostRequest, options?: RequestOptions): ApiPromise<SessionsShareResponse, Sessions.CreateSessionShareSessionsSessionIdSharePostError>`
+- **Signature**: `createSessionShareSessionsSessionIdSharePost(request: Sessions.CreateSessionShareSessionsSessionIdSharePostRequest, options?: RequestOptions): ApiPromise<SessionShareInfo, Sessions.CreateSessionShareSessionsSessionIdSharePostError>`
 - **Wire**: `POST /sessions/{session_id}/share`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `SessionsShareResponse`
+- **Returns**: `SessionShareInfo`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.CreateSessionShareSessionsSessionIdSharePostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -48,7 +48,7 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsShareResponse` | `sessionsShareResponseSchema` | `src/models/sessions-share-response.ts` |
+| `SessionShareInfo` | `sessionShareInfoSchema` | `src/models/session-share-info.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### deleteSessionSessionsSessionIdDelete
@@ -74,11 +74,11 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 ### getSessionCostSessionsSessionIdCostGet
 
-- **Signature**: `getSessionCostSessionsSessionIdCostGet(request: Sessions.GetSessionCostSessionsSessionIdCostGetRequest, options?: RequestOptions): ApiPromise<SessionsCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError>`
+- **Signature**: `getSessionCostSessionsSessionIdCostGet(request: Sessions.GetSessionCostSessionsSessionIdCostGetRequest, options?: RequestOptions): ApiPromise<SessionCostResponse, Sessions.GetSessionCostSessionsSessionIdCostGetError>`
 - **Wire**: `GET /sessions/{session_id}/cost`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `SessionsCostResponse`
+- **Returns**: `SessionCostResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.GetSessionCostSessionsSessionIdCostGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -90,16 +90,16 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsCostResponse` | `sessionsCostResponseSchema` | `src/models/sessions-cost-response.ts` |
+| `SessionCostResponse` | `sessionCostResponseSchema` | `src/models/session-cost-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### getSessionQueueMessageSessionsSessionIdQueueMessageIdGet
 
-- **Signature**: `getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetRequest, options?: RequestOptions): ApiPromise<SessionsQueueResponse, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError>`
+- **Signature**: `getSessionQueueMessageSessionsSessionIdQueueMessageIdGet(request: Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetRequest, options?: RequestOptions): ApiPromise<QueuedMessage, Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError>`
 - **Wire**: `GET /sessions/{session_id}/queue/{message_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `SessionsQueueResponse`
+- **Returns**: `QueuedMessage`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -112,16 +112,16 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsQueueResponse` | `sessionsQueueResponseSchema` | `src/models/sessions-queue-response.ts` |
+| `QueuedMessage` | `queuedMessageSchema` | `src/models/queued-message.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### getSessionSessionsSessionIdGet
 
-- **Signature**: `getSessionSessionsSessionIdGet(request: Sessions.GetSessionSessionsSessionIdGetRequest, options?: RequestOptions): ApiPromise<SessionsResponseWithSessionId, Sessions.GetSessionSessionsSessionIdGetError>`
+- **Signature**: `getSessionSessionsSessionIdGet(request: Sessions.GetSessionSessionsSessionIdGetRequest, options?: RequestOptions): ApiPromise<SessionInfo, Sessions.GetSessionSessionsSessionIdGetError>`
 - **Wire**: `GET /sessions/{session_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `SessionsResponseWithSessionId`
+- **Returns**: `SessionInfo`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.GetSessionSessionsSessionIdGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -133,16 +133,16 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsResponseWithSessionId` | `sessionsResponseWithSessionIdSchema` | `src/models/sessions-response-with-session-id.ts` |
+| `SessionInfo` | `sessionInfoSchema` | `src/models/session-info.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### getSessionShareSessionsSessionIdShareGet
 
-- **Signature**: `getSessionShareSessionsSessionIdShareGet(request: Sessions.GetSessionShareSessionsSessionIdShareGetRequest, options?: RequestOptions): ApiPromise<SessionShareInfo, Sessions.GetSessionShareSessionsSessionIdShareGetError>`
+- **Signature**: `getSessionShareSessionsSessionIdShareGet(request: Sessions.GetSessionShareSessionsSessionIdShareGetRequest, options?: RequestOptions): ApiPromise<ResponseGetSessionShareSessionsSessionIdShareGet, Sessions.GetSessionShareSessionsSessionIdShareGetError>`
 - **Wire**: `GET /sessions/{session_id}/share`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `SessionShareInfo`
+- **Returns**: `ResponseGetSessionShareSessionsSessionIdShareGet`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.GetSessionShareSessionsSessionIdShareGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -154,7 +154,7 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionShareInfo` | `sessionShareInfoSchema` | `src/models/session-share-info.ts` |
+| `ResponseGetSessionShareSessionsSessionIdShareGet` | `responseGetSessionShareSessionsSessionIdShareGetSchema` | `src/models/unions/response-get-session-share-sessions-session-id-share-get.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listSessionQueueSessionsSessionIdQueueGet
@@ -180,11 +180,11 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 ### listSessionsSessionsGet
 
-- **Signature**: `listSessionsSessionsGet(request?: Sessions.ListSessionsSessionsGetRequest, options?: RequestOptions): ApiPromise<SessionsResponse, Sessions.ListSessionsSessionsGetError>`
+- **Signature**: `listSessionsSessionsGet(request?: Sessions.ListSessionsSessionsGetRequest, options?: RequestOptions): ApiPromise<SessionListResponse, Sessions.ListSessionsSessionsGetError>`
 - **Wire**: `GET /sessions`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `SessionsResponse`
+- **Returns**: `SessionListResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.ListSessionsSessionsGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error400"` [400] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -193,11 +193,12 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 | Field | Channel | Type | Req | Default |
 | --- | --- | --- | --- | --- |
 | `limit` | `query` | `number` | no | `20` |
-| `cursor` | `query` | `string` | no | — |
+| `cursor` | `query` | `Cursor` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `SessionsResponse` | `sessionsResponseSchema` | `src/models/sessions-response.ts` |
+| `Cursor` | `cursorSchema` | `src/models/unions/cursor.ts` |
+| `SessionListResponse` | `sessionListResponseSchema` | `src/models/session-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### purgeSessionSessionsSessionIdPurgePost
@@ -223,28 +224,29 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 ### queueSessionMessageSessionsSessionIdQueuePost
 
-- **Signature**: `queueSessionMessageSessionsSessionIdQueuePost(request: Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest, options?: RequestOptions): ApiPromise<SessionsQueueResponse, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError>`
+- **Signature**: `queueSessionMessageSessionsSessionIdQueuePost(request: Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest, options?: RequestOptions): ApiPromise<QueuedMessage, Sessions.QueueSessionMessageSessionsSessionIdQueuePostError>`
 - **Wire**: `POST /sessions/{session_id}/queue`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `SessionsQueueResponse`
+- **Returns**: `QueuedMessage`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.QueueSessionMessageSessionsSessionIdQueuePostError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost"` [402] `SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost` · `"error403"` [403] no body · `"error404"` [404] no body · `"error429"` [429] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiKeySpendLimitError"` [402] `ApiKeySpendLimitError` · `"error403"` [403] no body · `"error404"` [404] no body · `"error429"` [429] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Sessions.QueueSessionMessageSessionsSessionIdQueuePostRequest` (3):
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
 | `sessionId` | `path` | `session_id` | `string` | yes |
-| `xV4QueueDeduplicate` | `header` | `X-V4-Queue-Deduplicate` | `string` | no |
+| `xV4QueueDeduplicate` | `header` | `X-V4-Queue-Deduplicate` | `XV4QueueDeduplicate` | no |
 | `body` | `body` | — | `QueueMessageRequest` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
+| `XV4QueueDeduplicate` | `xv4QueueDeduplicateSchema` | `src/models/unions/xv4-queue-deduplicate.ts` |
 | `QueueMessageRequest` | `queueMessageRequestSchema` | `src/models/queue-message-request.ts` |
-| `SessionsQueueResponse` | `sessionsQueueResponseSchema` | `src/models/sessions-queue-response.ts` |
-| `SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost` | `sessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePostSchema` | `src/models/sessions-queue402-error-queue-session-message-sessions-session-id-queue-post.ts` |
+| `QueuedMessage` | `queuedMessageSchema` | `src/models/queued-message.ts` |
+| `ApiKeySpendLimitError` | `apiKeySpendLimitErrorSchema` | `src/models/api-key-spend-limit-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### updateSessionCostCapSessionsSessionIdCostCapPatch
@@ -273,12 +275,12 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 
 ### updateSessionSessionsSessionIdPatch
 
-- **Signature**: `updateSessionSessionsSessionIdPatch(request: Sessions.UpdateSessionSessionsSessionIdPatchRequest, options?: RequestOptions): ApiPromise<SessionsResponseWithSessionId, Sessions.UpdateSessionSessionsSessionIdPatchError>`
+- **Signature**: `updateSessionSessionsSessionIdPatch(request: Sessions.UpdateSessionSessionsSessionIdPatchRequest, options?: RequestOptions): ApiPromise<SessionInfo, Sessions.UpdateSessionSessionsSessionIdPatchError>`
 - **Wire**: `PATCH /sessions/{session_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `SessionsResponseWithSessionId`
+- **Returns**: `SessionInfo`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.UpdateSessionSessionsSessionIdPatchError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -292,17 +294,17 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `SessionUpdateRequest` | `sessionUpdateRequestSchema` | `src/models/session-update-request.ts` |
-| `SessionsResponseWithSessionId` | `sessionsResponseWithSessionIdSchema` | `src/models/sessions-response-with-session-id.ts` |
+| `SessionInfo` | `sessionInfoSchema` | `src/models/session-info.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### updateSessionShareSessionsSessionIdSharePut
 
-- **Signature**: `updateSessionShareSessionsSessionIdSharePut(request: Sessions.UpdateSessionShareSessionsSessionIdSharePutRequest, options?: RequestOptions): ApiPromise<SessionsShareResponse, Sessions.UpdateSessionShareSessionsSessionIdSharePutError>`
+- **Signature**: `updateSessionShareSessionsSessionIdSharePut(request: Sessions.UpdateSessionShareSessionsSessionIdSharePutRequest, options?: RequestOptions): ApiPromise<SessionShareInfo, Sessions.UpdateSessionShareSessionsSessionIdSharePutError>`
 - **Wire**: `PUT /sessions/{session_id}/share`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `SessionsShareResponse`
+- **Returns**: `SessionShareInfo`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Sessions.UpdateSessionShareSessionsSessionIdSharePutError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"error403"` [403] no body · `"error404"` [404] no body · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -316,6 +318,6 @@ Accessor: `client.sessions` · Source: `src/resources/sessions.ts` · 14 operati
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `SessionShareUpdateRequest` | `sessionShareUpdateRequestSchema` | `src/models/session-share-update-request.ts` |
-| `SessionsShareResponse` | `sessionsShareResponseSchema` | `src/models/sessions-share-response.ts` |
+| `SessionShareInfo` | `sessionShareInfoSchema` | `src/models/session-share-info.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 

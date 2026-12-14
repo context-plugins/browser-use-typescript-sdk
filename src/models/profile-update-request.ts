@@ -1,34 +1,25 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { nameSchema, type Name } from "./unions/name.js";
+import { userIdSchema, type UserId } from "./unions/user-id.js";
 
 /** Request model for updating a profile. */
 export type ProfileUpdateRequest = {
   /** Optional name for the profile */
-  name?: string;
+  name?: Name;
   /**
    * Your internal user identifier for this profile. Use this to associate a profile with a user in
    * your system.
    */
-  userId?: string;
+  userId?: UserId;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
-const profileUpdateRequestProperties: s.Shape<ProfileUpdateRequest> = {
-  name: s.optional(s.string()),
-  userId: s.optional(s.string()),
-};
-
-export const profileUpdateRequestInternalSchema: Schema<ProfileUpdateRequest> =
-  s.object<ProfileUpdateRequest>(profileUpdateRequestProperties, { additionalProperties: s.json() });
-
-export const profileUpdateRequestSchema: Schema<ProfileUpdateRequest> = s.lazySchema(() =>
-  s.object<ProfileUpdateRequest>(
-    {
-      ...profileUpdateRequestProperties,
-      name: s.optional(s.string().check(s.maxLength(100))),
-      userId: s.optional(s.string().check(s.maxLength(255))),
-    },
-    { additionalProperties: s.json() },
-  ),
+export const profileUpdateRequestSchema: Schema<ProfileUpdateRequest> = s.object<ProfileUpdateRequest>(
+  {
+    name: s.optional(s.lazy(() => nameSchema)),
+    userId: s.optional(s.lazy(() => userIdSchema)),
+  },
+  { additionalProperties: s.json() },
 );

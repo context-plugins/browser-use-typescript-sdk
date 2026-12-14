@@ -1,12 +1,13 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { iconUrlSchema, type IconUrl } from "./unions/icon-url.js";
 
 /** Response for a single integration. */
 export type IntegrationResponse = {
   provider: string;
   displayName: string;
   description: string;
-  iconUrl: string;
+  iconUrl: IconUrl;
   category: string;
   isConnected: boolean;
   authType: string;
@@ -21,7 +22,7 @@ export const integrationResponseSchema: Schema<IntegrationResponse> = s.object<I
     provider: s.string(),
     displayName: s.string(),
     description: s.string(),
-    iconUrl: s.string(),
+    iconUrl: iconUrlSchema,
     category: s.string(),
     isConnected: s.boolean(),
     authType: s.string(),

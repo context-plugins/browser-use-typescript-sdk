@@ -7,10 +7,14 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import type { Schema } from "../core/validation/schema.js";
-import { contentdispositionSchema, type Contentdisposition } from "../models/contentdisposition.js";
 import { httpValidationErrorSchema, type HttpValidationError } from "../models/http-validation-error.js";
 import {
-  workspaceCreateRequestInternalSchema,
+  contentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGetSchema,
+  type ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet,
+} from "../models/unions/contentdisposition-list-workspace-files-workspaces-workspace-id-files-get.js";
+import { cursorSchema, type Cursor } from "../models/unions/cursor.js";
+import {
+  workspaceCreateRequestSchema,
   type WorkspaceCreateRequest,
 } from "../models/workspace-create-request.js";
 import {
@@ -28,7 +32,7 @@ import {
 import { workspaceInfoSchema, type WorkspaceInfo } from "../models/workspace-info.js";
 import { workspaceSizeInfoInternalSchema, type WorkspaceSizeInfo } from "../models/workspace-size-info.js";
 import {
-  workspaceUpdateRequestInternalSchema,
+  workspaceUpdateRequestSchema,
   type WorkspaceUpdateRequest,
 } from "../models/workspace-update-request.js";
 import type { Servers } from "../servers.js";
@@ -45,7 +49,7 @@ export class Workspaces {
   }
 
   /**
-   * create_workspace_workspaces_post
+   * Create Workspace
    *
    * @remarks
    * Mint an empty workspace. Lets callers upload input files BEFORE the first run exists; pass the
@@ -72,7 +76,7 @@ export class Workspaces {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: workspaceCreateRequestInternalSchema },
+        body: { kind: "json", value: request.body, schema: workspaceCreateRequestSchema },
       },
       {
         success: { kind: "json", schema: workspaceInfoSchema },
@@ -83,7 +87,7 @@ export class Workspaces {
   }
 
   /**
-   * delete_workspace_file_workspaces__workspace_id__files_delete
+   * Delete Workspace File
    *
    * @remarks
    * Delete one exact path from a workspace and remove matching upload metadata.
@@ -120,7 +124,7 @@ export class Workspaces {
   }
 
   /**
-   * delete_workspace_workspaces__workspace_id__delete
+   * Delete Workspace
    *
    * @remarks
    * Archive a workspace. Idempotent for missing, archived, and foreign ids.
@@ -157,7 +161,7 @@ export class Workspaces {
   }
 
   /**
-   * get_workspace_size_workspaces__workspace_id__size_get
+   * Get Workspace Size
    *
    * @remarks
    * Return current storage usage and the plan-specific workspace quota.
@@ -194,7 +198,7 @@ export class Workspaces {
   }
 
   /**
-   * get_workspace_workspaces__workspace_id__get
+   * Get Workspace
    *
    * @returns Successful Response
    *
@@ -228,7 +232,7 @@ export class Workspaces {
   }
 
   /**
-   * list_workspace_files_workspaces__workspace_id__files_get
+   * List Workspace Files
    *
    * @remarks
    * List files the agent has produced for this workspace, paginated.
@@ -255,12 +259,14 @@ export class Workspaces {
         query: [
           { name: "prefix", value: request.prefix, schema: s.optional(s.string()) },
           { name: "limit", value: request.limit, schema: s.defaulted(s.int(), 50) },
-          { name: "cursor", value: request.cursor, schema: s.optional(s.string()) },
+          { name: "cursor", value: request.cursor, schema: s.optional(s.lazy(() => cursorSchema)) },
           { name: "includeUrls", value: request.includeUrls, schema: s.defaulted(s.boolean(), false) },
           {
             name: "contentDisposition",
             value: request.contentDisposition,
-            schema: s.optional(s.lazy(() => contentdispositionSchema)),
+            schema: s.optional(
+              s.lazy(() => contentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGetSchema),
+            ),
           },
         ],
         headers: [],
@@ -275,7 +281,7 @@ export class Workspaces {
   }
 
   /**
-   * update_workspace_workspaces__workspace_id__patch
+   * Update Workspace
    *
    * @remarks
    * Rename a workspace. Explicit null clears the name; omission is a no-op.
@@ -301,7 +307,7 @@ export class Workspaces {
         pathParams: [{ name: "workspace_id", value: request.workspaceId, schema: s.string() }],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: workspaceUpdateRequestInternalSchema },
+        body: { kind: "json", value: request.body, schema: workspaceUpdateRequestSchema },
       },
       {
         success: { kind: "json", schema: workspaceInfoSchema },
@@ -312,7 +318,7 @@ export class Workspaces {
   }
 
   /**
-   * upload_workspace_files_workspaces__workspace_id__files_upload_post
+   * Upload Workspace Files
    *
    * @remarks
    * Presigned PUT URLs for input files, placed under ``uploads/`` in the workspace. The agent pulls
@@ -440,10 +446,10 @@ export namespace Workspaces {
     prefix?: string;
     /** @default 50 */
     limit?: number;
-    cursor?: string;
+    cursor?: Cursor;
     /** @default false */
     includeUrls?: boolean;
-    contentDisposition?: Contentdisposition;
+    contentDisposition?: ContentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGet;
   };
 
   export const listWorkspaceFilesWorkspacesWorkspaceIdFilesGetRequestSchema: Schema<ListWorkspaceFilesWorkspacesWorkspaceIdFilesGetRequest> =
@@ -452,9 +458,11 @@ export namespace Workspaces {
         workspaceId: s.string(),
         prefix: s.optional(s.string()),
         limit: s.defaulted(s.int().check(s.gte(1), s.lte(100)), 50),
-        cursor: s.optional(s.string()),
+        cursor: s.optional(s.lazy(() => cursorSchema)),
         includeUrls: s.defaulted(s.boolean(), false),
-        contentDisposition: s.optional(s.lazy(() => contentdispositionSchema)),
+        contentDisposition: s.optional(
+          s.lazy(() => contentdispositionListWorkspaceFilesWorkspacesWorkspaceIdFilesGetSchema),
+        ),
       }),
     );
 

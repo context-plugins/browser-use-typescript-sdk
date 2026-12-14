@@ -8,12 +8,12 @@ Accessor: `client.integrations` · Source: `src/resources/integrations.ts` · 5 
 
 ### authorizeIntegrationIntegrationsProviderAuthorizePost
 
-- **Signature**: `authorizeIntegrationIntegrationsProviderAuthorizePost(request: Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostRequest, options?: RequestOptions): ApiPromise<IntegrationsAuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError>`
+- **Signature**: `authorizeIntegrationIntegrationsProviderAuthorizePost(request: Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostRequest, options?: RequestOptions): ApiPromise<AuthorizeResponse, Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError>`
 - **Wire**: `POST /integrations/{provider}/authorize`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `IntegrationsAuthorizeResponse`
+- **Returns**: `AuthorizeResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Integrations.AuthorizeIntegrationIntegrationsProviderAuthorizePostError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -25,17 +25,17 @@ Accessor: `client.integrations` · Source: `src/resources/integrations.ts` · 5 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `IntegrationsAuthorizeResponse` | `integrationsAuthorizeResponseSchema` | `src/models/integrations-authorize-response.ts` |
+| `AuthorizeResponse` | `authorizeResponseSchema` | `src/models/authorize-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### disconnectIntegrationIntegrationsProviderDelete
 
-- **Signature**: `disconnectIntegrationIntegrationsProviderDelete(request: Integrations.DisconnectIntegrationIntegrationsProviderDeleteRequest, options?: RequestOptions): ApiPromise<IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError>`
+- **Signature**: `disconnectIntegrationIntegrationsProviderDelete(request: Integrations.DisconnectIntegrationIntegrationsProviderDeleteRequest, options?: RequestOptions): ApiPromise<DisconnectResponse, Integrations.DisconnectIntegrationIntegrationsProviderDeleteError>`
 - **Wire**: `DELETE /integrations/{provider}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete`
+- **Returns**: `DisconnectResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Integrations.DisconnectIntegrationIntegrationsProviderDeleteError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -47,16 +47,16 @@ Accessor: `client.integrations` · Source: `src/resources/integrations.ts` · 5 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete` | `integrationsResponseDisconnectIntegrationIntegrationsProviderDeleteSchema` | `src/models/integrations-response-disconnect-integration-integrations-provider-delete.ts` |
+| `DisconnectResponse` | `disconnectResponseSchema` | `src/models/disconnect-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### getConnectionStatusIntegrationsProviderStatusGet
 
-- **Signature**: `getConnectionStatusIntegrationsProviderStatusGet(request: Integrations.GetConnectionStatusIntegrationsProviderStatusGetRequest, options?: RequestOptions): ApiPromise<IntegrationsStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError>`
+- **Signature**: `getConnectionStatusIntegrationsProviderStatusGet(request: Integrations.GetConnectionStatusIntegrationsProviderStatusGetRequest, options?: RequestOptions): ApiPromise<ConnectionStatusResponse, Integrations.GetConnectionStatusIntegrationsProviderStatusGetError>`
 - **Wire**: `GET /integrations/{provider}/status`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `IntegrationsStatusResponse`
+- **Returns**: `ConnectionStatusResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Integrations.GetConnectionStatusIntegrationsProviderStatusGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -68,31 +68,31 @@ Accessor: `client.integrations` · Source: `src/resources/integrations.ts` · 5 
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `IntegrationsStatusResponse` | `integrationsStatusResponseSchema` | `src/models/integrations-status-response.ts` |
+| `ConnectionStatusResponse` | `connectionStatusResponseSchema` | `src/models/connection-status-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listCategoriesIntegrationsCategoriesGet
 
-- **Signature**: `listCategoriesIntegrationsCategoriesGet(options?: RequestOptions): ApiPromise<IntegrationsCategoriesResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError>`
+- **Signature**: `listCategoriesIntegrationsCategoriesGet(options?: RequestOptions): ApiPromise<IntegrationCategoryResponse, Integrations.ListCategoriesIntegrationsCategoriesGetError>`
 - **Wire**: `GET /integrations/categories`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `IntegrationsCategoriesResponse`
+- **Returns**: `IntegrationCategoryResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Integrations.ListCategoriesIntegrationsCategoriesGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `IntegrationsCategoriesResponse` | `integrationsCategoriesResponseSchema` | `src/models/integrations-categories-response.ts` |
+| `IntegrationCategoryResponse` | `integrationCategoryResponseSchema` | `src/models/integration-category-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listIntegrationsIntegrationsGet
 
-- **Signature**: `listIntegrationsIntegrationsGet(request?: Integrations.ListIntegrationsIntegrationsGetRequest, options?: RequestOptions): ApiPromise<IntegrationsResponse, Integrations.ListIntegrationsIntegrationsGetError>`
+- **Signature**: `listIntegrationsIntegrationsGet(request?: Integrations.ListIntegrationsIntegrationsGetRequest, options?: RequestOptions): ApiPromise<IntegrationListResponse, Integrations.ListIntegrationsIntegrationsGetError>`
 - **Wire**: `GET /integrations`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `IntegrationsResponse`
+- **Returns**: `IntegrationListResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Integrations.ListIntegrationsIntegrationsGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -100,14 +100,16 @@ Accessor: `client.integrations` · Source: `src/resources/integrations.ts` · 5 
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `limit` | `query` | — | `number` | no | — |
+| `limit` | `query` | — | `Limit` | no | — |
 | `offset` | `query` | — | `number` | no | `0` |
-| `search` | `query` | — | `string` | no | — |
+| `search` | `query` | — | `Search` | no | — |
 | `popularOnly` | `query` | `popular_only` | `boolean` | no | `false` |
 | `connectedOnly` | `query` | `connected_only` | `boolean` | no | `false` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `IntegrationsResponse` | `integrationsResponseSchema` | `src/models/integrations-response.ts` |
+| `Limit` | `limitSchema` | `src/models/unions/limit.ts` |
+| `Search` | `searchSchema` | `src/models/unions/search.ts` |
+| `IntegrationListResponse` | `integrationListResponseSchema` | `src/models/integration-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 

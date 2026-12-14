@@ -1,6 +1,8 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { statusSchema, type Status } from "./status.js";
+import { statusSessionInfoSchema, type StatusSessionInfo } from "./status-session-info.js";
+import { titleSchema, type Title } from "./unions/title.js";
+import { workspaceidSchema, type Workspaceid } from "./unions/workspaceid.js";
 
 /**
  * Lightweight metadata for one V4 session (its most recent run).
@@ -11,11 +13,11 @@ import { statusSchema, type Status } from "./status.js";
  */
 export type SessionInfo = {
   sessionId: string;
-  workspaceId: string;
+  workspaceId: Workspaceid;
   latestRunId: string;
   task: string;
-  title: string;
-  status: Status;
+  title: Title;
+  status: StatusSessionInfo;
   createdAt: Date;
   updatedAt: Date;
   /** Properties the service sent or accepts beyond those declared. */
@@ -25,11 +27,11 @@ export type SessionInfo = {
 export const sessionInfoSchema: Schema<SessionInfo> = s.object<SessionInfo>(
   {
     sessionId: s.string(),
-    workspaceId: s.string(),
+    workspaceId: workspaceidSchema,
     latestRunId: s.string(),
     task: s.string(),
-    title: s.string(),
-    status: statusSchema,
+    title: titleSchema,
+    status: statusSessionInfoSchema,
     createdAt: s.dateTime(),
     updatedAt: s.dateTime(),
   },

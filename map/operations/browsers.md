@@ -8,14 +8,14 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 
 ### createBrowserSessionBrowsersPost
 
-- **Signature**: `createBrowserSessionBrowsersPost(request: Browsers.CreateBrowserSessionBrowsersPostRequest, options?: RequestOptions): ApiPromise<BrowsersResponseCreateBrowserSessionBrowsersPost, Browsers.CreateBrowserSessionBrowsersPostError>`
+- **Signature**: `createBrowserSessionBrowsersPost(request: Browsers.CreateBrowserSessionBrowsersPostRequest, options?: RequestOptions): ApiPromise<BrowserSessionItemView, Browsers.CreateBrowserSessionBrowsersPostError>`
 - **Wire**: `POST /browsers`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `BrowsersResponseCreateBrowserSessionBrowsersPost`
+- **Returns**: `BrowserSessionItemView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Browsers.CreateBrowserSessionBrowsersPostError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"browsers402ErrorCreateBrowserSessionBrowsersPost"` [402] `Browsers402ErrorCreateBrowserSessionBrowsersPost` · `"browsers403ErrorCreateBrowserSessionBrowsersPost"` [403] `Browsers403ErrorCreateBrowserSessionBrowsersPost` · `"browsers404ErrorModel"` [404] `Browsers404ErrorModel` · `"validationError"` [422] `ValidationError` · `"browsers429ErrorCreateBrowserSessionBrowsersPost"` [429] `Browsers429ErrorCreateBrowserSessionBrowsersPost` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiKeySpendLimitError"` [402] `ApiKeySpendLimitError` · `"sessionTimeoutLimitExceededError"` [403] `SessionTimeoutLimitExceededError` · `"profileNotFoundError"` [404] `ProfileNotFoundError` · `"validationError"` [422] `ValidationError` · `"tooManyConcurrentActiveSessionsError"` [429] `TooManyConcurrentActiveSessionsError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Browsers.CreateBrowserSessionBrowsersPostRequest` (1):
 
@@ -26,22 +26,22 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `CreateBrowserSessionRequest` | `createBrowserSessionRequestSchema` | `src/models/create-browser-session-request.ts` |
-| `BrowsersResponseCreateBrowserSessionBrowsersPost` | `browsersResponseCreateBrowserSessionBrowsersPostSchema` | `src/models/browsers-response-create-browser-session-browsers-post.ts` |
-| `Browsers402ErrorCreateBrowserSessionBrowsersPost` | `browsers402ErrorCreateBrowserSessionBrowsersPostSchema` | `src/models/browsers402-error-create-browser-session-browsers-post.ts` |
-| `Browsers403ErrorCreateBrowserSessionBrowsersPost` | `browsers403ErrorCreateBrowserSessionBrowsersPostSchema` | `src/models/browsers403-error-create-browser-session-browsers-post.ts` |
-| `Browsers404ErrorModel` | `browsers404ErrorModelSchema` | `src/models/browsers404-error-model.ts` |
+| `BrowserSessionItemView` | `browserSessionItemViewSchema` | `src/models/browser-session-item-view.ts` |
+| `ApiKeySpendLimitError` | `apiKeySpendLimitErrorSchema` | `src/models/api-key-spend-limit-error.ts` |
+| `SessionTimeoutLimitExceededError` | `sessionTimeoutLimitExceededErrorSchema` | `src/models/session-timeout-limit-exceeded-error.ts` |
+| `ProfileNotFoundError` | `profileNotFoundErrorSchema` | `src/models/profile-not-found-error.ts` |
 | `ValidationError` | `validationErrorSchema` | `src/models/validation-error.ts` |
-| `Browsers429ErrorCreateBrowserSessionBrowsersPost` | `browsers429ErrorCreateBrowserSessionBrowsersPostSchema` | `src/models/browsers429-error-create-browser-session-browsers-post.ts` |
+| `TooManyConcurrentActiveSessionsError` | `tooManyConcurrentActiveSessionsErrorSchema` | `src/models/too-many-concurrent-active-sessions-error.ts` |
 
 ### getBrowserSessionBrowsersSessionIdGet
 
-- **Signature**: `getBrowserSessionBrowsersSessionIdGet(request: Browsers.GetBrowserSessionBrowsersSessionIdGetRequest, options?: RequestOptions): ApiPromise<BrowsersResponseWithId, Browsers.GetBrowserSessionBrowsersSessionIdGetError>`
+- **Signature**: `getBrowserSessionBrowsersSessionIdGet(request: Browsers.GetBrowserSessionBrowsersSessionIdGetRequest, options?: RequestOptions): ApiPromise<BrowserSessionView, Browsers.GetBrowserSessionBrowsersSessionIdGetError>`
 - **Wire**: `GET /browsers/{session_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `BrowsersResponseWithId`
+- **Returns**: `BrowserSessionView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Browsers.GetBrowserSessionBrowsersSessionIdGetError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"browsers404ErrorModel"` [404] `Browsers404ErrorModel` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"sessionNotFoundError"` [404] `SessionNotFoundError` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Browsers.GetBrowserSessionBrowsersSessionIdGetRequest` (1):
 
@@ -51,19 +51,19 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `BrowsersResponseWithId` | `browsersResponseWithIdSchema` | `src/models/browsers-response-with-id.ts` |
-| `Browsers404ErrorModel` | `browsers404ErrorModelSchema` | `src/models/browsers404-error-model.ts` |
+| `BrowserSessionView` | `browserSessionViewSchema` | `src/models/browser-session-view.ts` |
+| `SessionNotFoundError` | `sessionNotFoundErrorSchema` | `src/models/session-not-found-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet
 
-- **Signature**: `listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest, options?: RequestOptions): ApiPromise<BrowsersDownloadsResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError>`
+- **Signature**: `listBrowserSessionDownloadsBrowsersSessionIdDownloadsGet(request: Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest, options?: RequestOptions): ApiPromise<BrowserDownloadListResponse, Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError>`
 - **Wire**: `GET /browsers/{session_id}/downloads`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `BrowsersDownloadsResponse`
+- **Returns**: `BrowserDownloadListResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet"` [404] `BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"sessionNotFoundError"` [404] `SessionNotFoundError` · `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Browsers.ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetRequest` (4):
 
@@ -71,22 +71,23 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 | --- | --- | --- | --- | --- | --- |
 | `sessionId` | `path` | `session_id` | `string` | yes | — |
 | `limit` | `query` | — | `number` | no | `50` |
-| `cursor` | `query` | — | `string` | no | — |
+| `cursor` | `query` | — | `Cursor` | no | — |
 | `includeUrls` | `query` | — | `boolean` | no | `false` |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `BrowsersDownloadsResponse` | `browsersDownloadsResponseSchema` | `src/models/browsers-downloads-response.ts` |
-| `BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet` | `browsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetSchema` | `src/models/browsers-downloads404-error-list-browser-session-downloads-browsers-session-id-downloads-get.ts` |
+| `Cursor` | `cursorSchema` | `src/models/unions/cursor.ts` |
+| `BrowserDownloadListResponse` | `browserDownloadListResponseSchema` | `src/models/browser-download-list-response.ts` |
+| `SessionNotFoundError` | `sessionNotFoundErrorSchema` | `src/models/session-not-found-error.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### listBrowserSessionsBrowsersGet
 
-- **Signature**: `listBrowserSessionsBrowsersGet(request?: Browsers.ListBrowserSessionsBrowsersGetRequest, options?: RequestOptions): ApiPromise<BrowsersResponse, Browsers.ListBrowserSessionsBrowsersGetError>`
+- **Signature**: `listBrowserSessionsBrowsersGet(request?: Browsers.ListBrowserSessionsBrowsersGetRequest, options?: RequestOptions): ApiPromise<BrowserSessionListResponse, Browsers.ListBrowserSessionsBrowsersGetError>`
 - **Wire**: `GET /browsers`
 - **Auth**: `apiKeyHeader`
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `BrowsersResponse`
+- **Returns**: `BrowserSessionListResponse`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Browsers.ListBrowserSessionsBrowsersGetError` — **typed arms**, narrowed on `err.payload.kind`
 - **Error arms**: `"httpValidationError"` [422] `HttpValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
@@ -94,28 +95,30 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 
 | Field | Channel | Type | Req | Default |
 | --- | --- | --- | --- | --- |
-| `metadata` | `query` | `string[]` | no | — |
+| `metadata` | `query` | `MetadataListBrowserSessionsBrowsersGet` | no | — |
 | `pageSize` | `query` | `number` | no | `10` |
 | `pageNumber` | `query` | `number` | no | `1` |
-| `filterBy` | `query` | `BrowserSessionStatus` | no | — |
-| `agentSessionId` | `query` | `string` | no | — |
+| `filterBy` | `query` | `Filterby` | no | — |
+| `agentSessionId` | `query` | `AgentsessionidListBrowserSessionsBrowsersGet` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `BrowserSessionStatus` | `browserSessionStatusSchema` | `src/models/browser-session-status.ts` |
-| `BrowsersResponse` | `browsersResponseSchema` | `src/models/browsers-response.ts` |
+| `MetadataListBrowserSessionsBrowsersGet` | `metadataListBrowserSessionsBrowsersGetSchema` | `src/models/unions/metadata-list-browser-sessions-browsers-get.ts` |
+| `Filterby` | `filterbySchema` | `src/models/unions/filterby.ts` |
+| `AgentsessionidListBrowserSessionsBrowsersGet` | `agentsessionidListBrowserSessionsBrowsersGetSchema` | `src/models/unions/agentsessionid-list-browser-sessions-browsers-get.ts` |
+| `BrowserSessionListResponse` | `browserSessionListResponseSchema` | `src/models/browser-session-list-response.ts` |
 | `HttpValidationError` | `httpValidationErrorSchema` | `src/models/http-validation-error.ts` |
 
 ### updateBrowserSessionBrowsersSessionIdPatch
 
-- **Signature**: `updateBrowserSessionBrowsersSessionIdPatch(request: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest, options?: RequestOptions): ApiPromise<BrowsersResponseWithId, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError>`
+- **Signature**: `updateBrowserSessionBrowsersSessionIdPatch(request: Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest, options?: RequestOptions): ApiPromise<BrowserSessionView, Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError>`
 - **Wire**: `PATCH /browsers/{session_id}`
 - **Auth**: `apiKeyHeader`
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `BrowsersResponseWithId`
+- **Returns**: `BrowserSessionView`
 - **Error**: `BrowserUseError` with `kind: "api"`, an instance of `Browsers.UpdateBrowserSessionBrowsersSessionIdPatchError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"browsers404ErrorModel"` [404] `Browsers404ErrorModel` · `"validationError"` [422] `ValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"sessionNotFoundError"` [404] `SessionNotFoundError` · `"validationError"` [422] `ValidationError` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Browsers.UpdateBrowserSessionBrowsersSessionIdPatchRequest` (2):
 
@@ -127,7 +130,7 @@ Accessor: `client.browsers` · Source: `src/resources/browsers.ts` · 5 operatio
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `UpdateBrowserSessionRequest` | `updateBrowserSessionRequestSchema` | `src/models/update-browser-session-request.ts` |
-| `BrowsersResponseWithId` | `browsersResponseWithIdSchema` | `src/models/browsers-response-with-id.ts` |
-| `Browsers404ErrorModel` | `browsers404ErrorModelSchema` | `src/models/browsers404-error-model.ts` |
+| `BrowserSessionView` | `browserSessionViewSchema` | `src/models/browser-session-view.ts` |
+| `SessionNotFoundError` | `sessionNotFoundErrorSchema` | `src/models/session-not-found-error.ts` |
 | `ValidationError` | `validationErrorSchema` | `src/models/validation-error.ts` |
 

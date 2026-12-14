@@ -1,5 +1,7 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { passwordInternalSchema, passwordSchema, type Password } from "./unions/password.js";
+import { usernameInternalSchema, usernameSchema, type Username } from "./unions/username.js";
 
 /** Request model for creating a custom proxy. */
 export type CustomProxy = {
@@ -8,9 +10,9 @@ export type CustomProxy = {
   /** Port of the proxy. */
   port: number;
   /** Username for proxy authentication. */
-  username?: string;
+  username?: Username;
   /** Password for proxy authentication. */
-  password?: string;
+  password?: Password;
   /**
    * Ignore TLS certificate errors. Enable this if your proxy uses a self-signed or untrusted
    * certificate (e.g. Burp Suite, corporate proxies).
@@ -25,8 +27,8 @@ export type CustomProxy = {
 const customProxyProperties: s.Shape<CustomProxy> = {
   host: s.string(),
   port: s.int(),
-  username: s.optional(s.string()),
-  password: s.optional(s.string()),
+  username: s.optional(s.lazy(() => usernameInternalSchema)),
+  password: s.optional(s.lazy(() => passwordInternalSchema)),
   ignoreCertErrors: s.defaulted(s.boolean(), false),
 };
 
@@ -40,8 +42,8 @@ export const customProxySchema: Schema<CustomProxy> = s.lazySchema(() =>
       ...customProxyProperties,
       host: s.string().check(s.minLength(1), s.maxLength(255)),
       port: s.int().check(s.gte(1), s.lte(65535)),
-      username: s.optional(s.string().check(s.minLength(1), s.maxLength(255))),
-      password: s.optional(s.string().check(s.minLength(1), s.maxLength(255))),
+      username: s.optional(s.lazy(() => usernameSchema)),
+      password: s.optional(s.lazy(() => passwordSchema)),
     },
     { additionalProperties: s.json() },
   ),
